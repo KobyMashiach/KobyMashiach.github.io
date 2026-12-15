@@ -297,56 +297,62 @@ const PROJECTS = [
     name: 'LeadWeaver AI',
     icon: 'assets/icons/leadweaver.svg',
     monogram: 'LW',
-    kind: 'Own product · B2B SaaS',
+    kind: 'Own product · B2B SaaS · Launching soon',
     year: '2026',
     tagline: 'Agents that find local businesses with broken websites, show them the fixed version live, and start the conversation on WhatsApp.',
     summary: [
       'LeadWeaver is a SaaS for digital agencies and freelance web builders. A pipeline of five agents finds local businesses, audits their websites, writes a personalised Hebrew message, builds a live before-and-after demo of their own homepage with the problems fixed, and sends it through the WhatsApp Cloud API.',
-      'It is a full product, not a prototype: autopilot with quiet hours and quotas, branded quotes, downloadable fix packs, five billing providers, a 30-language dashboard and an infrastructure-as-code AWS deployment.',
+      'It is a full product, not a prototype: autopilot with quiet hours and quotas, branded quotes, downloadable fix packs, webhooks for five billing providers, income-and-expense books, a 30-language dashboard and public site, a companion Flutter app for iOS and Android, and separate dev, staging and production environments.',
     ],
     role: 'Founder · product, architecture & full-stack engineering',
-    contribution: ['Product definition & specs', 'UI / UX design', 'Architecture', 'Backend & agents', 'Infrastructure & security', 'Pitch & go-to-market'],
-    platforms: ['Web', 'API', 'WhatsApp'],
-    status: 'Private repository — demo videos below',
-    links: { private: 'Private repository — code available on request' },
+    contribution: ['Product definition & specs', 'UI / UX design', 'Architecture', 'Backend & agents', 'Flutter mobile app', 'Infrastructure & security', 'Pitch & go-to-market'],
+    platforms: ['Web', 'API', 'WhatsApp', 'iOS & Android (pre-release)'],
+    status: 'Launching soon — landing page live, demo videos below',
+    links: {
+      web: 'https://leadweaverai.app',
+      soon: 'Launching soon',
+      private: 'Private repository — code available on request',
+    },
     videos: [
       { src: 'assets/video/leadweaver-pitch.mp4', poster: 'assets/video/leadweaver-pitch.jpg', cap: 'Product pitch', len: '2:20' },
       { src: 'assets/video/leadweaver-walkthrough.mp4', poster: 'assets/video/leadweaver-walkthrough.jpg', cap: 'Full walkthrough', len: '5:22' },
     ],
     metrics: [
       { v: '5', k: 'Agents in the lead pipeline' },
-      { v: '44', k: 'Typed tools in the ⌘K assistant' },
+      { v: '48', k: 'Typed tools in the ⌘K assistant' },
       { v: '30', k: 'Dashboard languages, RTL included' },
       { v: '2.8s → 0.5s', k: 'Site audit, after optimisation' },
     ],
     highlights: [
       { t: 'Scout → Auditor → Writer → Builder → Dispatcher', d: 'Gemini writes search queries and Tavily runs them; Gemini extracts the business and its site; the platform (WordPress, Shopify, Wix) is detected. The Auditor then scores the site 1–100 with no LLM at all.' },
       { t: 'Show, don’t tell', d: 'The Preview Builder rewrites the prospect’s real homepage DOM to show it fixed, live. Fix packs (WordPress plugin, Shopify, Wix, Apache / nginx / Netlify redirects) download as a zip, and a re-scan verifies what landed.' },
-      { t: 'An assistant with guard-rails', d: 'A ⌘K assistant over 44 typed tools with Gemini function calling and streaming. Sending or deleting requires an HMAC-signed confirmation from the user.' },
+      { t: 'An assistant with guard-rails', d: 'A ⌘K assistant over 48 typed tools with Gemini function calling and streaming. Sending or deleting requires an HMAC-signed confirmation from the user.' },
       { t: 'Autopilot', d: 'Scheduled runs with quiet hours, quotas and automatic quotes, coordinated by an in-process scheduler with atomic claims and heartbeats — no external queue.' },
       { t: 'Money in, receipts out', d: 'Cardcom, MAX, Morning, iCount and Stripe webhooks with signature checks and idempotency; receipts emailed automatically.' },
       { t: 'Compliance by default', d: 'Israeli anti-spam law (opt-out, consent, quiet hours), accessibility standard IS 5568, and GDPR export and delete.' },
     ],
     architecture: [
       { name: 'Client', items: ['Vanilla-JS SPA · no build step', '30 languages · RTL', 'Dark mode · accessibility'] },
+      { name: 'Mobile', items: ['Flutter · iOS & Android', 'BLoC · clean architecture', 'PKCE + passkeys · biometric lock'] },
       { name: 'API', items: ['FastAPI · Python 3.12', 'Pydantic v2', 'httpx HTTP/2', 'lxml / BeautifulSoup'] },
       { name: 'Agents', items: ['Scout', 'Auditor', 'Outreach Writer', 'Preview Builder', 'Dispatcher'] },
-      { name: 'LLM layer', items: ['Local Ollama first', 'Gemini fallback chain', '24h cache · single-flight'] },
+      { name: 'LLM layer', items: ['Gemini fallback chain', 'Local Ollama in development', '24h cache · single-flight'] },
       { name: 'Data', items: ['Supabase Postgres + RLS', 'Auth / JWT', 'Storage'] },
-      { name: 'Infra', items: ['Terraform · AWS ECS Fargate', 'ALB + WAF · KMS · GuardDuty', 'GitHub Actions · OIDC'] },
+      { name: 'Infra', items: ['Render · dev / staging / production', 'Cloudflare · Docker', 'Terraform for AWS ECS Fargate · prepared'] },
     ],
     challenges: [
       { p: 'Audits too slow to run at scale.', s: 'Parse once with lxml off the event loop, cap link checks with a time budget, and cache results per URL for 15 minutes — 2.8s down to 0.5s on a heavy news site.' },
       { p: 'False alarms erode trust.', s: 'A link is only “broken” after a second check, and sites behind bot walls are skipped rather than scored.' },
-      { p: 'Fetching arbitrary URLs is a security risk.', s: 'SSRF containment across redirects and network ACLs, CSP nonces, encrypted per-customer WhatsApp tokens, webhooks that fail closed, and a server that refuses to boot with a weak production config. Backed by a written threat model.' },
-      { p: 'Local LLMs: cheaper or faster?', s: 'Benchmarked both. Local models saved cost and rate limits, not time — so the layer prefers local and falls back to the cloud.' },
+      { p: 'Fetching arbitrary URLs is a security risk.', s: 'SSRF containment across redirects, CSP nonces, encrypted per-customer WhatsApp tokens, webhooks that fail closed, and a server that refuses to boot with a weak production config. Backed by a written threat model.' },
+      { p: 'Local LLMs: cheaper or faster?', s: 'Benchmarked both. Local models saved cost and rate limits, not time — so the layer runs local-first in development and on Gemini in production.' },
     ],
     stack: {
       'Backend': ['Python', 'FastAPI', 'Pydantic', 'asyncio', 'httpx'],
       'Data': ['Supabase', 'PostgreSQL', 'Row-Level Security'],
       'AI': ['Gemini', 'Ollama', 'Tavily'],
       'Messaging': ['WhatsApp Cloud API', 'Meta Lead Ads'],
-      'Infra': ['AWS ECS Fargate', 'Terraform', 'GitHub Actions', 'Docker'],
+      'Mobile': ['Flutter', 'flutter_bloc', 'go_router', 'Hive CE'],
+      'Infra': ['Render', 'Cloudflare', 'Docker', 'Terraform (AWS)'],
     },
     screens: {
       frame: 'browser',
@@ -370,32 +376,33 @@ const PROJECTS = [
     year: '2025 — now',
     tagline: 'An AI kitchen app that turns a photo, a link or a TikTok into a recipe, then plans the week and writes the grocery list.',
     summary: [
-      'Easy Plate is a full consumer product I designed, built and operate on my own: a Flutter app on iOS and Android, a React web app, an SEO landing site and a serverless backend of around thirty Cloud Functions.',
-      'Users import recipes from almost anywhere — a photographed cookbook page, a PDF, a website, an Instagram reel — into personal recipe books with a page-flip UI. From there they plan weekly menus, get one combined grocery list, see per-serving nutrition, scan receipts into a personal price book, and cook hands-free with Shefi, a voice assistant that answers to “Hey Shefi”.',
+      'Easy Plate is a full consumer product I designed, built and operate on my own: a Flutter app on iOS and Android, a React web app, an SEO landing site and a serverless backend of around fifty Cloud Functions.',
+      'Users import recipes from almost anywhere — a photographed cookbook page, a PDF, a website, an Instagram reel — into personal recipe books with a page-flip UI. From there they plan weekly menus, get one combined grocery list, see per-serving nutrition, scan receipts into a personal price book, and cook hands-free with Shefi, a voice assistant that answers to “Hey Shefi”. Around that sit a community feed and forum, daily rewards and streaks, and a WhatsApp bot that adds to the grocery list.',
     ],
     role: 'Founder · product, design, architecture & engineering',
     contribution: ['Product definition & specs', 'UI / UX design', 'Architecture', 'Flutter & native development', 'Backend & AI', 'Payments & analytics', 'Store listing & marketing site'],
     platforms: ['iOS', 'Android', 'Web', 'Home-screen widgets'],
     status: 'Live on the App Store and Google Play',
     links: {
-      appStore: 'https://apps.apple.com/us/app/easy-plate-ai/id6809243199',
+      appStore: 'https://apps.apple.com/app/easy-plate-ai/id6809243199',
       play: 'https://play.google.com/store/apps/details?id=com.KHEasyDev.easy_plate',
       web: 'https://aieasyplate.app',
+      app: 'https://aieasyplate.app/app',
       github: 'https://github.com/KobyMashiach/easy_plate',
     },
     metrics: [
       { v: '5', k: 'Languages, two of them RTL' },
-      { v: '~30', k: 'Cloud Functions behind the app' },
-      { v: '~40', k: 'Remote feature flags, 4 states each' },
+      { v: '50', k: 'Cloud Functions behind the app' },
+      { v: '120+', k: 'Remote feature flags, 5 states each' },
       { v: '4', k: 'Native home-screen widgets' },
     ],
     highlights: [
       { t: 'Import a recipe from anywhere', d: 'Text, photo, PDF, URL, web search and social video. Links try schema.org JSON-LD first and only fall back to Gemini. TikTok, Instagram, Facebook and YouTube videos are read server-side: yt-dlp fetches the clip and multimodal Gemini reads the on-screen text, the steps and the narration.' },
-      { t: 'Shefi — a voice assistant with real tools', d: 'A tool-calling agent that works through the app’s own repositories: it can find a recipe, plan a day or add to the grocery list. “Hey Shefi” runs on-device with a sherpa-onnx keyword-spotting model inside an Android foreground service, with Siri Shortcuts on iOS and Cloud TTS voices.' },
+      { t: 'Shefi — a voice assistant with real tools', d: 'A tool-calling agent that works through the app’s own repositories: it can find a recipe, plan a day or add to the grocery list. “Hey Shefi” runs on-device with a sherpa-onnx keyword-spotting model inside an Android foreground service. On iOS it listens through Apple’s Speech framework while the app is open and through a Siri App Intent when it is closed. Voices come from Cloud TTS.' },
       { t: 'Offline-first, synced everywhere', d: 'Every Hive box is scoped to the signed-in user and mirrored to Firestore. Writes land on the device first and sync in the background, so saving never waits on the network. On sign-in the cloud copy wins and local-only items are pushed back.' },
       { t: 'Built for households', d: 'Recipes, books, meal plans and grocery lists can be shared with viewer or editor roles via QR, link or share code. Households on Pro Duo / Family share one cloud root with live listeners and inherit the subscription.' },
       { t: 'Native where it matters', d: 'iOS WidgetKit and Android widgets (today’s menu, grocery list, quick add, assistant), an iOS Share Extension, native ad factories in Swift and Kotlin, and cook mode whose timers keep running as notifications after the screen is gone.' },
-      { t: 'A business, not a demo', d: 'RevenueCat subscriptions on mobile, Stripe / PayPlus / Paddle on the web, AdMob native and rewarded ads that unlock extra AI quota, and an admin console for users, Remote Config, store downloads and support chat.' },
+      { t: 'A business, not a demo', d: 'RevenueCat subscriptions on the App Store, Google Play and the web (through Paddle), PayPlus for customers in Israel, AdMob native, banner, interstitial and rewarded ads — the rewarded ones unlock extra AI quota — and an admin console for users, funnels and retention, Remote Config, store reviews and support chat.' },
     ],
     architecture: [
       { name: 'Presentation', items: ['Flutter', 'BLoC', 'go_router', 'slang i18n · 5 languages', 'Custom motion system'] },
@@ -418,7 +425,7 @@ const PROJECTS = [
       'Native': ['Kotlin', 'Swift', 'WidgetKit', 'sherpa-onnx', 'Foreground services'],
       'Backend': ['Firebase Auth', 'Firestore', 'Cloud Functions', 'Storage', 'FCM', 'Remote Config', 'Crashlytics'],
       'AI': ['Gemini', 'Cloud TTS', 'yt-dlp'],
-      'Revenue': ['RevenueCat', 'AdMob', 'Stripe', 'Paddle'],
+      'Revenue': ['RevenueCat', 'AdMob', 'PayPlus', 'Paddle'],
       'Web': ['React', 'Vite', 'TypeScript', 'Tailwind'],
     },
     hero: ['assets/screens/easy-plate/06_meal_plan.jpg', 'assets/screens/easy-plate/01_recipes.jpg'],
@@ -427,7 +434,7 @@ const PROJECTS = [
       items: [
         { src: 'assets/screens/easy-plate/01_recipes.jpg', cap: 'Recipe feed', capHe: 'פיד המתכונים' },
         { src: 'assets/screens/easy-plate/11_recipe_page.jpg', cap: 'Recipe page', capHe: 'עמוד מתכון' },
-        { src: 'assets/screens/easy-plate/14_add_recipe.jpg', cap: 'Add a recipe — 8 sources', capHe: 'הוספת מתכון — 8 מקורות' },
+        { src: 'assets/screens/easy-plate/14_add_recipe.jpg', cap: 'Add a recipe — 7 sources', capHe: 'הוספת מתכון — 7 מקורות' },
         { src: 'assets/screens/easy-plate/03_ai_import.jpg', cap: 'AI import', capHe: 'ייבוא עם AI' },
         { src: 'assets/screens/easy-plate/13_cook_mode.jpg', cap: 'Cook mode', capHe: 'מצב בישול' },
         { src: 'assets/screens/easy-plate/12_recipe_nutrition.jpg', cap: 'Nutrition per serving', capHe: 'ערכים תזונתיים למנה' },
@@ -450,7 +457,7 @@ const PROJECTS = [
     year: '2024 — now',
     tagline: 'Build a birthday surprise for the person you love — and let them unwrap it on their phone or their watch.',
     summary: [
-      'Easy Birthday lets you assemble a personal surprise: photos and videos, written messages, a wish list, a calendar of your dates, a quiz and a memory game, and an AI-written greeting. Your partner opens it as a sequence of reveals with confetti and flip cards.',
+      'Easy Birthday lets you assemble a personal surprise: photos and videos, written messages, a wish list, a calendar of your dates, a quiz and a memory game, and an AI-written greeting. A family mode adds a time capsule, parent coupons, letters to the baby and milestones. Your partner opens it as a sequence of reveals with confetti and flip cards.',
       'The same event document is live-synced between creator and recipient, and a Wear OS companion app signs in by asking the phone, so the surprise can be opened on the wrist.',
     ],
     role: 'Founder · product, design & engineering',
@@ -463,7 +470,7 @@ const PROJECTS = [
     },
     metrics: [
       { v: '2', k: 'Surfaces: phone and Wear OS' },
-      { v: '7', k: 'Kinds of surprise content' },
+      { v: '14', k: 'Kinds of surprise content, 6 of them for families' },
       { v: 'He / En', k: 'RTL and LTR' },
       { v: 'CI', k: 'Tag → Play internal track' },
     ],
@@ -479,7 +486,7 @@ const PROJECTS = [
       { name: 'Presentation', items: ['flutter_bloc', 'go_router', 'slang · He / En', 'Theme colours per event'] },
       { name: 'Domain', items: ['Feature-first clean architecture', 'Single-purpose use cases', 'freezed models'] },
       { name: 'Data', items: ['Firestore live streams', 'Firebase Storage', 'Hive CE', 'Cache manager'] },
-      { name: 'Platform', items: ['Phone OTP auth', 'in_app_purchase', 'Wear OS messaging', 'Firebase AI'] },
+      { name: 'Platform', items: ['Phone + password sign-in · SMS verification', 'in_app_purchase', 'Wear OS messaging', 'Firebase AI'] },
     ],
     challenges: [
       { p: 'A watch has no keyboard to sign in with.', s: 'The watch requests a login from the paired phone and receives a session over the Wearable message API.' },
@@ -578,7 +585,7 @@ const PROJECTS = [
     year: '2026',
     tagline: 'Drop photos and a video walkthrough of an apartment — get a floor plan on a tile grid, the real finishes, and a 3D walk you can take.',
     summary: [
-      'Easy Plane 3D turns apartment photos and video walkthroughs into three synchronised views: a precise 2D architectural plan on a strict 60 × 60 cm tile grid, a 2D visual layout that reflects the real floor materials, wall colours and feature walls, and a 3D walkthrough with top-down, orbit and first-person modes.',
+      'Easy Plane 3D turns apartment photos and video walkthroughs into three synchronised views: a precise 2D architectural plan on a tile grid sized to the apartment’s real floor tiles (60 × 60 cm by default), a 2D visual layout that reflects the real floor materials, wall colours and feature walls, and a 3D walkthrough with top-down, orbit and first-person modes.',
       'With an API key every upload is scanned by a two-stage AI pipeline: a fast vision model describes each photo and video chunk, and a reasoning model merges the findings into one apartment — rooms, openings, per-wall finishes and fixtures. Without a key it still works end to end in manual mode.',
     ],
     role: 'Sole developer · product, architecture & full-stack',
@@ -588,7 +595,7 @@ const PROJECTS = [
     links: { private: 'Private repository — code available on request' },
     metrics: [
       { v: '3', k: 'Views of one plan, always in sync' },
-      { v: '0.6 m', k: 'Tile grid, 1 unit = one floor tile' },
+      { v: '0.6 m', k: 'Default tile grid — re-measured from the photos' },
       { v: '2-stage', k: 'Extraction → synthesis AI pipeline' },
       { v: '~35 s', k: 'From 10 photos to a plan' },
     ],
@@ -598,19 +605,19 @@ const PROJECTS = [
       { t: 'An architectural editor, not a drawing app', d: 'Walls, rooms, doors, windows and passages snap to the grid with meter dimension labels and room areas; drag a wall and it moves by whole tiles. A measure tool and a plan summary keep the numbers honest.' },
       { t: 'Finishes that match the photos', d: 'Procedural floor and wall textures — tiles, parquet, stone, decking — plus accent walls, rendered the same way in the 2D visual mode and in 3D, so the walkthrough looks like the real place.' },
       { t: 'Walk through it', d: 'react-three-fiber scene with top-down, orbit and first-person modes: click to look, WASD to walk, Shift to run, walls block you and doors let you through. Procedural 3D fixtures — toilets, vanities, showers, kitchens, beds, sofas — stand against the walls the AI saw them on.' },
-      { t: 'Furniture from anywhere', d: 'A built-in catalog plus a web importer: paste an image URL, give real-world width, depth and height in meters, click the plan to place, R to rotate. Placements appear in 3D instantly.' },
+      { t: 'Furniture from anywhere', d: 'A built-in catalog plus a web importer: paste an image URL or a shop product page, give real-world width, depth and height in meters, click the plan to place, R to rotate. Placements appear in 3D instantly.' },
     ],
     architecture: [
       { name: 'Client', items: ['React 19 + Vite + TypeScript', 'Canvas 2D editor', 'react-three-fiber · drei', 'He / En with RTL flip'] },
       { name: 'State', items: ['zustand · one store for 2D and 3D', 'localStorage projects', 'IndexedDB media', 'JSON export / import'] },
       { name: 'API', items: ['Express 5 · tsx', 'Analyze jobs with polling', 'Refine from answers'] },
       { name: 'AI', items: ['Gemini or Claude', 'Zod schema shared by client and server', 'Model fallback & retries'] },
-      { name: 'Media', items: ['Browser-side downscaling', 'Video frame sampling · 24 per video'] },
+      { name: 'Media', items: ['Browser-side downscaling', 'Video frame sampling · one per second'] },
     ],
     challenges: [
       { p: 'One prompt over dozens of photos is slow and forgets rooms.', s: 'Split the work: fast parallel extraction per batch, then one text-only synthesis call that merges, dedups and lays out. A 10-photo apartment takes about 30–40 seconds on the free tier.' },
       { p: 'The 2D plan and the 3D scene drifting apart.', s: 'A single zustand store in meters is the only source of truth; both the canvas editor and the Three.js scene render from it, so a change in either is visible in the other at once.' },
-      { p: 'Free-tier models run out of quota mid-scan.', s: 'A provider layer with structured output, retries and automatic fallback between models and providers, with live progress so a long scan never looks stuck.' },
+      { p: 'Free-tier models run out of quota mid-scan.', s: 'A provider layer with structured output, retries and automatic fallback between models, with live progress so a long scan never looks stuck.' },
       { p: 'Walking through walls.', s: 'First-person movement is checked against wall segments from the plan; openings cut through them, so doors and passages let you through and walls do not.' },
     ],
     stack: {
@@ -644,7 +651,7 @@ const PROJECTS = [
     tagline: 'A rental hunter that reads the photos too — and only emails the apartments worth seeing.',
     summary: [
       'Built for my sister, who was searching for an apartment: it scrapes Yad2, Facebook Marketplace and groups, and public Telegram channels every hour, filters by city, price, rooms and floor, and then asks Gemini vision to reject listings with things she didn’t want — terrazzo floors, basements, damp — with the evidence written back in Hebrew.',
-      'It runs on a home machine on purpose (the sources block cloud IPs), has a Streamlit UI a non-technical user can drive, and never sends the same apartment twice.',
+      'It runs on a home machine on purpose (the sources block cloud IPs), has a Streamlit UI a non-technical user can drive, sends matches instantly or as one daily digest, and never sends the same apartment twice.',
     ],
     role: 'Sole developer · spec to deployment',
     contribution: ['Requirements with the user', 'Architecture', 'Scrapers & AI filter', 'UI', 'Home-server deployment'],
@@ -725,7 +732,7 @@ const PROJECTS = [
       { name: 'Domain', items: ['Use cases', 'Mappers', 'DI injector'] },
       { name: 'Data', items: ['Dio + auth interceptors', 'Hive CE reference cache', 'sqflite', 'Offline outbox'] },
       { name: 'Native', items: ['Kotlin / Swift identity bridges', 'Mobile-management SDK', 'Workmanager background tasks'] },
-      { name: 'Delivery', items: ['dev / test / beta / prod flavors', 'bloc_test + mocktail suite', 'FCM + local notifications'] },
+      { name: 'Delivery', items: ['dev / staging / beta / prod flavors', 'bloc_test + mocktail suite', 'FCM + local notifications'] },
     ],
     challenges: [
       { p: 'Crews lose coverage in exactly the places they work.', s: 'Built an outbox with per-request status and batch replay, so nothing a technician records is lost or blocked by the network.' },
@@ -863,7 +870,7 @@ const UI = {
     'p.problem': 'Problem', 'p.approach': 'Approach',
     'p.stack': 'Stack', 'p.stackTitle': `Tools of ${s('this')} trade.`,
     'p.next': 'Next project',
-    'btn.web': 'Website', 'btn.source': 'Source',
+    'btn.web': 'Landing page', 'btn.app': 'Web app', 'btn.source': 'Source',
     'lb.missing': 'No screenshot yet — add',
   },
   he: {
@@ -907,7 +914,7 @@ const UI = {
     'p.problem': 'בעיה', 'p.approach': 'הפתרון',
     'p.stack': 'טכנולוגיות', 'p.stackTitle': `הכלים ${s('של')} הפרויקט.`,
     'p.next': 'הפרויקט הבא',
-    'btn.web': 'אתר', 'btn.source': 'קוד מקור',
+    'btn.web': 'דף נחיתה', 'btn.app': 'אפליקציית ווב', 'btn.source': 'קוד מקור',
     'lb.missing': 'אין עדיין צילום מסך — הוסיפו',
   },
 };
@@ -1008,7 +1015,8 @@ function linkButtons(p) {
   const out = [];
   if (L.appStore) out.push(`<a class="btn btn-primary" href="${L.appStore}" target="_blank" rel="noopener">${icons.apple}App Store</a>`);
   if (L.play) out.push(`<a class="btn ${L.appStore ? 'btn-ghost' : 'btn-primary'}" href="${L.play}" target="_blank" rel="noopener">${icons.play}Google Play</a>`);
-  if (L.web) out.push(`<a class="btn btn-ghost" href="${L.web}" target="_blank" rel="noopener">${icons.globe}${t('btn.web')}</a>`);
+  if (L.web) out.push(`<a class="btn ${L.appStore || L.play ? 'btn-ghost' : 'btn-primary'}" href="${L.web}" target="_blank" rel="noopener">${icons.globe}${t('btn.web')}</a>`);
+  if (L.app) out.push(`<a class="btn btn-ghost" href="${L.app}" target="_blank" rel="noopener">${icons.globe}${t('btn.app')}</a>`);
   if (L.github) out.push(`<a class="btn btn-ghost" href="${L.github}" target="_blank" rel="noopener">${icons.github}${t('btn.source')}</a>`);
   if (L.soon) out.push(`<span class="btn btn-disabled">${icons.clock}${esc(L.soon)}</span>`);
   if (L.private) out.push(`<span class="btn btn-disabled">${icons.lock}${esc(L.private)}</span>`);
