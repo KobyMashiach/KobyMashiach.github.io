@@ -948,7 +948,7 @@ const UI = {
     'p.restrictedTitle': 'Screenshots withheld',
     'p.restricted': 'This is an internal Israel Electric Corp. system. Under the organisation’s information-security policy, screens from the app may not be published. I’m happy to walk through the product and my part in it in an interview.',
     'p.video': 'Video', 'p.videoTitle': `See it ${s('run.')}`,
-    'p.overview': 'Overview', 'p.problem': 'The problem', 'p.solution': 'The solution',
+    'p.overview': 'Overview', 'p.theProblem': 'The problem', 'p.theSolution': 'The solution',
     'p.arch': 'Architecture', 'p.archTitle': `How it is ${s('put together.')}`,
     'p.eng': 'Engineering', 'p.engTitle': `Hard problems ${m('and how they were solved.')}`,
     'p.problem': 'Problem', 'p.approach': 'Approach',
@@ -992,7 +992,7 @@ const UI = {
     'p.restrictedTitle': 'צילומי מסך לא מפורסמים',
     'p.restricted': 'זו מערכת פנימית של חברת החשמל. לפי מדיניות אבטחת המידע של הארגון אסור לפרסם מסכים מהאפליקציה. אשמח להציג את המוצר ואת החלק שלי בו בראיון.',
     'p.video': 'וידאו', 'p.videoTitle': `לראות את זה ${s('רץ.')}`,
-    'p.overview': 'סקירה', 'p.problem': 'הבעיה', 'p.solution': 'הפתרון',
+    'p.overview': 'סקירה', 'p.theProblem': 'הבעיה', 'p.theSolution': 'הפתרון',
     'p.arch': 'ארכיטקטורה', 'p.archTitle': `איך זה ${s('בנוי.')}`,
     'p.eng': 'הנדסה', 'p.engTitle': `בעיות קשות ${m('ואיך פתרתי אותן.')}`,
     'p.problem': 'בעיה', 'p.approach': 'הפתרון',
@@ -1545,6 +1545,17 @@ function viewProject(raw) {
         </div>
         <h1 class="mt-8 text-[48px] leading-[0.95] tracking-[-0.045em] font-medium sm:text-[80px] lg:text-[104px]"><bdi>${esc(p.name)}</bdi></h1>
         <p class="mt-6 max-w-[760px] text-[19px] leading-relaxed text-fog-300 sm:text-[22px]">${esc(p.tagline)}</p>
+        ${p.problem || p.solution ? `
+        <div class="mt-10 grid max-w-[1040px] gap-4 md:grid-cols-2">
+          ${p.problem ? `<div class="rounded-3xl border hairline bg-ink-900/70 p-6 sm:p-7">
+            <h2 class="flex items-center gap-2.5 text-[20px] font-medium tracking-tight text-white"><span class="h-2 w-2 rounded-full bg-fog-400"></span>${t('p.theProblem')}</h2>
+            <p class="mt-3 text-[15.5px] leading-relaxed text-fog-300">${esc(p.problem)}</p>
+          </div>` : ''}
+          ${p.solution ? `<div class="rounded-3xl border border-neon-cyan/25 bg-neon-cyan/[.05] p-6 sm:p-7">
+            <h2 class="flex items-center gap-2.5 text-[20px] font-medium tracking-tight text-white"><span class="h-2 w-2 rounded-full bg-neon-cyan"></span>${t('p.theSolution')}</h2>
+            <p class="mt-3 text-[15.5px] leading-relaxed text-fog-100">${esc(p.solution)}</p>
+          </div>` : ''}
+        </div>` : ''}
         <div class="mt-10 flex flex-wrap gap-3">${linkButtons(p)}</div>
         ${part}
         ${angle}
@@ -1573,8 +1584,6 @@ function viewProject(raw) {
         <div class="lg:col-span-4">
           <p class="reveal label">${t('p.overview')}</p>
           <div class="reveal mt-5 space-y-5 text-[16px] leading-relaxed text-fog-300 lg:sticky lg:top-28">
-            ${p.problem ? `<p><strong class="font-medium text-white">${t('p.problem')}:</strong> ${esc(p.problem)}</p>` : ''}
-            ${p.solution ? `<p><strong class="font-medium text-white">${t('p.solution')}:</strong> ${esc(p.solution)}</p>` : ''}
             ${p.summary.map(x => `<p>${esc(x)}</p>`).join('')}
           </div>
         </div>
