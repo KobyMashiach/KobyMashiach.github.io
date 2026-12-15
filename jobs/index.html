@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>משרות והכנה לראיון</title>
+<!-- Private working page: the jobs I am applying to, likely interview questions and a study list.
+     Private page, not part of the public site. To add a job, add an object to JOBS below. -->
+<style>
+  :root { --bg:#07080a; --card:#0e1014; --line:rgba(255,255,255,.09); --text:#eceef1; --dim:#b9bec7; --mute:#8d939d; --cy:#5ee6f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 "Heebo","Segoe UI",Arial,sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 18px 90px; }
+  a { color: var(--cy); }
+  h1 { font-size: 30px; line-height:1.2; margin: 0 0 6px; letter-spacing:-.02em; }
+  h2 { font-size: 21px; margin: 46px 0 6px; padding-top: 26px; border-top:1px solid var(--line); }
+  h3 { font-size: 15px; margin: 26px 0 8px; color: var(--cy); font-weight:600; letter-spacing:.02em; }
+  p.lead { color: var(--dim); margin: 0 0 8px; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin: 18px 0 0; }
+  nav a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:14px; color:var(--dim); }
+  nav a:hover { border-color: var(--cy); color: var(--text); }
+  details { background:var(--card); border:1px solid var(--line); border-radius:16px; margin: 10px 0; }
+  details[open] { border-color: rgba(94,230,240,.3); }
+  summary { cursor:pointer; padding:14px 18px; font-weight:500; list-style:none; display:flex; gap:12px; align-items:flex-start; }
+  summary::-webkit-details-marker { display:none; }
+  summary::before { content:"+"; color:var(--cy); font-weight:600; flex:none; width:14px; }
+  details[open] > summary::before { content:"–"; }
+  .body { padding: 0 18px 16px 18px; color: var(--dim); }
+  .body p { margin: 8px 0; }
+  .body ul { margin: 8px 0; padding-inline-start: 20px; }
+  .body li { margin: 5px 0; }
+  .tag { display:inline-block; font-size:12px; border:1px solid var(--line); border-radius:999px; padding:1px 9px; color:var(--mute); margin-inline-start:6px; white-space:nowrap; }
+  .tag.hard { color:#ffb86b; border-color:rgba(255,184,107,.35); }
+  .fill { color:#ffb86b; }
+  .meta { font-size:13.5px; color:var(--mute); }
+  .posting { white-space: pre-wrap; background:#0a0c0f; border:1px solid var(--line); border-radius:12px; padding:14px 16px; color:var(--text); margin-top:10px; }
+  ul.study { list-style:none; padding:0; margin: 6px 0; }
+  ul.study li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:7px 0; color:var(--dim); }
+  ul.study li b { color: var(--text); font-weight:500; }
+  [dir=ltr] { unicode-bidi: isolate; }
+  .posting.orig { direction: ltr; text-align: left; }
+  .posting.wait { color: #ffb86b; direction: rtl; text-align: right; }
+  .plabel { font-size: 12.5px; color: var(--mute); margin: 14px 0 0; letter-spacing: .03em; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .note { font-size:13.5px; color:var(--mute); border:1px dashed var(--line); border-radius:12px; padding:10px 14px; margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>משרות והכנה לראיון</h1>
+  <p class="lead">דף עבודה אישי: המשרות שאני מגיש אליהן, שאלות שעלולות לעלות בראיון, ומה ללמוד לפני.</p>
+  <nav><a href="#jobs">משרות</a><a href="#qa">שאלות ותשובות</a><a href="#study">מה ללמוד</a></nav>
+
+  <h2 id="jobs">משרות</h2>
+  <p class="lead">לחיצה על משרה פותחת את נוסח המודעה כפי שפורסם, ומתחתיו אותו נוסח בעברית.</p>
+  <div id="jobsList"></div>
+
+  <h2 id="qa">שאלות ותשובות</h2>
+  <p class="lead">שאלות שסביר שישאלו אותי, עם נקודות לתשובה שמבוססות רק על מה שעשיתי בפועל. <span class="fill">בכתום: פרט שצריך להשלים לפני הראיון.</span></p>
+  <div id="qaList"></div>
+
+  <h2 id="study">מה ללמוד לראיון</h2>
+  <p class="lead">רשימה מלאה לפי נושא. הסדר הוא לפי החשיבות למשרה: קודם הפערים, אחר כך חיזוק של מה שכבר חזק.</p>
+  <div id="studyList"></div>
+</div>
+
+<script>
+/* ---------- JOBS: add an object per job. `posting` is the ad exactly as published on LinkedIn (no edits);
+   `postingHe` is the same text in Hebrew; `url` is the LinkedIn link. ---------- */
+const JOBS = [
+  {
+    title: 'Senior Android & Flutter Developer',
+    company: 'חברת אנטרפרייז גדולה',
+    note: 'הובלת מעבר מ-Native Android לגישת Flutter-First',
+    url: '',
+    posting: '',
+    postingHe:
+`Senior Android & Flutter Developer
+חברת אנטרפרייז גדולה — הובלת מעבר מ-Native Android לגישת Flutter-First
+
+דרישות:
+• 5+ שנות ניסיון במובייל, כולל 3+ שנים ב-Native Android (Kotlin & Java) ו-2+ שנים ב-Flutter.
+• ניסיון מעשי בפיתוח בעזרת Gen-AI, Agents או MCP.
+• הבנה עמוקה בארכיטקטורת מובייל, אפליקציות מודולריות, Unit Tests, Multithreading, אופטימיזציית ביצועים (CPU, Memory, Rendering) ו-GitFlow.
+• תואר ראשון במדעי המחשב / הנדסת תוכנה (מופיע באחת ממודעות ההשמה כדרישת סף).`,
+    cv: 'https://kobymashiach.github.io/assets/cv/Koby-Mashiach-CV.pdf',
+    site: 'https://kobymashiach.github.io/',
+  },
+];
+
+/* ---------- Q&A ---------- */
+const QA = [
+  { g: 'השאלות הקשות', items: [
+    { q: 'המשרה דורשת 3+ שנים ב-Native Android. כמה ניסיון Native יש לך בפועל?', hard: 1, a: [
+      'לענות ישר, בלי לנפח: רוב הניסיון שלי הוא Flutter, ו-Native הוא חלק קבוע מהעבודה ולא משרה נפרדת.',
+      'ב-Headon אני כותב Kotlin ו-Java לצד Flutter: גשרי SSO של Microsoft ו-SDK של ניהול מכשירים, channel שקורא נתוני אנטנות סלולריות כשה-GPS נופל, ווידג׳טים למסך הבית, quick actions ומשימות רקע ב-WorkManager.',
+      'בפרילנס עשיתי פרויקט Native מלא של שישה חודשים: Java ו-Kotlin ל-Android ו-Swift ל-iOS.',
+      'בפרויקטים האישיים: ווידג׳טים ב-Jetpack Glance שעובדים בלי מנוע Flutter, foreground service ב-Kotlin, ו-Wear OS.',
+      'לסגור בזה שהמשרה היא מעבר ל-Flutter-First, ובדיוק את המעבר הזה כבר עשיתי: אני מכיר את שני הצדדים ואת התפר ביניהם.',
+    ] },
+    { q: 'אין לך תואר ראשון. למה שנתקדם איתך?', hard: 1, a: [
+      'אני הנדסאי תוכנה מאפקה (2018 עד 2022), ועובד בפיתוח מובייל מ-2019.',
+      'מה שתואר אמור להבטיח אפשר לראות אצלי בעבודה: אפליקציה גדולה שבניתי לבד מאפס לחברת החשמל, שתי אפליקציות בפרודקשן עם כ-850 טכנאים, אפיון ומסמכי תכן שכתבתי.',
+      'לא להתנצל ולא להאריך. תשובה של שלושה משפטים ואז לעבור הלאה.',
+    ] },
+    { q: 'אני רואה שיש לך אפליקציות משלך. זה לא יתנגש עם העבודה אצלנו?', hard: 1, a: [
+      'אלה פרויקטים אישיים שאני עושה בזמני הפנוי, בעיקר כדי להעמיק בדברים שלא יוצא לי לעשות בעבודה: ווידג׳טים Native, Wear OS, שירותי רקע.',
+      'גם היום אני עובד במשרה מלאה ב-Headon, והפרויקטים האלה לא פגעו בה.',
+      'אין חפיפה בתחום עם החברה, ואני פתוח לעבור על כל נוהל של פעילות חיצונית וקניין רוחני לפני החתימה.',
+      'אם שואלים ישירות אם יש אפליקציה מסחרית פעילה: כן, Easy Plate עלתה לחנויות לאחרונה. לא להסתיר.',
+    ] },
+    { q: 'בקו"ח כתוב 7 שנים. תפרט לי אותן.', hard: 1, a: [
+      '2019 עד 2023: פרילנס (K&H Easy Dev), במקביל ללימודים ולניהול החנויות ב"צמצם". להגיד בעצמי שזה לא היה במשרה מלאה לאורך כל התקופה.',
+      '2023 עד 2025: Algoretail, משרה מלאה.',
+      '2025 עד היום: Headon, משרה מלאה, לקוח חברת החשמל.',
+      'אם שואלים על שנים במשרה מלאה בלבד: מ-2023. עדיף שזה יבוא ממני ולא יתגלה בבדיקה.',
+    ] },
+    { q: 'למה אתה עוזב את Headon?', a: [
+      '<span class="fill">להשלים: הסיבה האמיתית, במשפט אחד וחיובי.</span>',
+      'כיוון אפשרי: אני רוצה להוביל מעבר ל-Flutter בקנה מידה גדול, עם צוות, ולא רק לבצע אותו באפליקציה אחת.',
+      'לא לדבר רע על המעסיק או על הלקוח.',
+    ] },
+  ] },
+  { g: 'המעבר מ-Native ל-Flutter', items: [
+    { q: 'ספר על המעבר מ-Native ל-Flutter שעשית.', a: [
+      'ב-Headon העברתי אפליקציית Native ל-Flutter, כולל תיקונים ועיצוב חדש.',
+      '<span class="fill">להשלים: איזו אפליקציה, כמה מסכים, כמה זמן זה לקח, לבד או בצוות, ומה היה הכי קשה.</span>',
+      'לבנות את הסיפור לפי: מה היה המצב, מה החלטתי, מה עשיתי, מה יצא.',
+    ] },
+    { q: 'איך היית מוביל אצלנו מעבר של אפליקציית Native גדולה ל-Flutter?', a: [
+      'לא לשכתב הכול בבת אחת. מעבר הדרגתי, מסך אחרי מסך, כשהאפליקציה ממשיכה לצאת לפרודקשן כל הזמן.',
+      'להתחיל ממודול Flutter שמוטמע באפליקציה הקיימת (add-to-app), ולבחור מסך ראשון עם סיכון נמוך ותנועה אמיתית.',
+      'להגדיר מראש את התפר: ניווט בין מסכי Native למסכי Flutter, שיתוף session ו-auth, וחוזה ברור ל-platform channels.',
+      'לשמור את הלוגיקה הקיימת ב-Kotlin מאחורי channels כל עוד היא עובדת, ולהעביר אותה ל-Dart רק כשיש סיבה.',
+      'למדוד לפני ואחרי: זמן עלייה, גודל האפליקציה, קריסות, ביצועי גלילה.',
+      'הצוות: הכשרה ל-Dart ו-Flutter, code review משותף, וכללי ארכיטקטורה כתובים מהיום הראשון.',
+    ] },
+    { q: 'מה החסרונות של Flutter, ומתי לא היית בוחר בו?', a: [
+      'גודל האפליקציה וזמן העלייה הראשון גדולים יותר מ-Native.',
+      'כל יכולת פלטפורמה חדשה מגיעה באיחור או דורשת channel.',
+      'כשרוב המוצר הוא יכולות מערכת עמוקות (שירותי רקע כבדים, עבודה צמודה לחומרה), עדיף Native.',
+      'מהניסיון שלי: ווידג׳טים למסך הבית כתבתי Native במכוון, כי הם צריכים לעבוד בלי מנוע Flutter.',
+    ] },
+  ] },
+  { g: 'ארכיטקטורה ומודולריות', items: [
+    { q: 'איך אתה מארגן אפליקציה גדולה?', a: [
+      'Clean Architecture לפי פיצ׳רים: presentation עם BLoC או Riverpod, domain עם use cases, ו-data עם repositories.',
+      'ב-Sharvit: שכבת data עם Dio ו-interceptors לאימות, Hive ל-cache של נתוני ייחוס, sqflite לנתוני עבודה ותור outbox ל-offline.',
+      'פיצול למודולים או packages כדי שצוותים יעבדו במקביל בלי להתנגש, ועם גבולות תלות ברורים.',
+      '<span class="fill">להשלים: איך בדיוק הקוד מפוצל אצלי למודולים, ולמה.</span>',
+    ] },
+    { q: 'BLoC או Riverpod? עבדת עם שניהם.', a: [
+      'ב-Sharvit השתמשתי ב-flutter_bloc וב-GetElectric ב-Riverpod, כך שאני מכיר את שניהם מפרודקשן.',
+      'BLoC: זרימה מפורשת של events ו-states, קל לבדוק, מתאים לצוות גדול שצריך אחידות.',
+      'Riverpod: פחות boilerplate, הזרקת תלויות מובנית, נוח ל-state נגזר.',
+      'לצוות גדול בארגון הייתי בוחר אחד ונצמד אליו. האחידות חשובה יותר מהבחירה עצמה.',
+    ] },
+    { q: 'איך בנית את יכולת ה-offline ב-Sharvit?', a: [
+      'תור outbox: כל בקשה שנעשית בלי רשת נשמרת מקומית ונשלחת כשהרשת חוזרת, אחת-אחת או במנות, עם סטטוס גלוי לכל בקשה.',
+      'מפות: MapLibre מקבל אריחים וקטוריים משרת HTTP קטן שרץ בתוך האפליקציה, כך שהמפה מתנהגת אותו דבר עם ובלי קליטה.',
+      'מעקב רציף אחרי מצב הקישוריות.',
+    ] },
+  ] },
+  { g: 'Multithreading וביצועים', items: [
+    { q: 'איך Flutter מתמודד עם עבודה כבדה? מה זה isolate?', a: [
+      'Dart רץ על thread אחד עם event loop. async ו-await לא פותחים thread, הם רק לא חוסמים בזמן המתנה ל-I/O.',
+      'עבודת CPU כבדה (פענוח JSON גדול, עיבוד תמונה) חוסמת את ה-UI, ולכן מעבירים אותה ל-isolate: זיכרון נפרד, ותקשורת בהודעות.',
+      '<span class="fill">להשלים: דוגמה אחת אמיתית שבה העברתי עבודה ל-isolate, ומה זה שיפר.</span>',
+    ] },
+    { q: 'ובצד ה-Android? Coroutines, threads, WorkManager.', a: [
+      'Coroutines עם Dispatchers: Main ל-UI, IO לרשת ולדיסק, Default לחישוב. structured concurrency דרך scopes.',
+      'WorkManager למשימות רקע שחייבות להתבצע גם אם האפליקציה נסגרה. השתמשתי בו ב-Sharvit.',
+      'Foreground service לעבודה מתמשכת שהמשתמש מודע לה. ב-GetElectric יש שירות מעקב מיקום ברקע עם retries.',
+      '<span class="fill">להשלים: איפה בדיוק השתמשתי ב-coroutines.</span>',
+    ] },
+    { q: 'אפליקציה מגמגמת בגלילה. איך אתה ניגש לזה?', a: [
+      'קודם למדוד, ב-profile mode ועל מכשיר אמיתי: Flutter DevTools, לשונית Performance, ולראות אם הבעיה ב-build או ב-raster.',
+      'בעיות build: rebuilds מיותרים. פתרונות: const, פיצול widgets, בחירה מדויקת של מה שמאזין ל-state.',
+      'בעיות raster: תמונות גדולות מדי, shadows ו-clips יקרים, saveLayer.',
+      'רשימות: builder עצל, ושמירת גודל תמונות בזיכרון.',
+      '<span class="fill">להשלים: מקרה אמיתי אחד עם מספר לפני ואחרי.</span>',
+    ] },
+    { q: 'איך מוצאים דליפת זיכרון?', a: [
+      'ב-Flutter: לשונית Memory ב-DevTools, השוואת snapshots, וחיפוש של controllers, streams ו-listeners שלא שוחררו ב-dispose.',
+      'ב-Android: Android Studio Profiler ו-LeakCanary. הסיבות הנפוצות הן החזקת Context או Activity מעבר לחיים שלהם.',
+      'דוגמה משלי: ב-Easy Birthday בניתי תור דחיסה והעלאה סדרתי לסרטונים, כדי שהזיכרון יישאר שטוח.',
+    ] },
+  ] },
+  { g: 'בדיקות, Git ותהליך', items: [
+    { q: 'מה אתה בודק ב-unit tests, ומה לא?', a: [
+      'בודק לוגיקה עסקית: use cases, blocs, mappers וחוקים. ב-Sharvit חוקי סגירת העבודה מכוסים ב-bloc tests.',
+      'כלים: bloc_test ו-mocktail.',
+      'widget tests למסכים קריטיים, ו-integration tests לזרימות הראשיות בלבד, כי הם יקרים לתחזוקה.',
+      'לא לזרוק אחוז כיסוי אם אני לא יודע אותו.',
+    ] },
+    { q: 'תסביר GitFlow. איך אתם עובדים?', a: [
+      'ענפים: main לפרודקשן, develop לאינטגרציה, feature לכל פיצ׳ר, release לייצוב גרסה, hotfix לתיקון דחוף מ-main.',
+      'ב-Headon אנחנו עובדים ב-GitFlow עם code review.',
+      '<span class="fill">להשלים: איך נראה אצלנו תהליך שחרור גרסה בפועל, ומי מאשר.</span>',
+      'להכיר גם את החלופה (trunk-based עם feature flags) ולדעת להסביר מתי כל אחת מתאימה.',
+    ] },
+    { q: 'איך נראה אצלך CI/CD?', a: [
+      'ב-Easy Birthday: כל תג גרסה מפעיל GitHub Actions שבונה את ה-bundle ומעלה אותו למסלול הפנימי ב-Google Play.',
+      'באפליקציות של חברת החשמל: ארבעה build flavors, מ-dev ועד prod.',
+    ] },
+  ] },
+  { g: 'Gen-AI, Agents ו-MCP', items: [
+    { q: 'איך אתה משתמש ב-Gen-AI בפיתוח?', a: [
+      'אני עובד עם Claude Code ועם סוכני קוד כחלק מהשגרה: כתיבת קוד, טסטים, סקירת קוד וריפקטורינג.',
+      'הכלל שלי: אני אחראי על כל שורה שנכנסת. אני קורא, מריץ ובודק, ולא מקבל פלט כמו שהוא.',
+      '<span class="fill">להשלים: דוגמה אחת שבה זה חסך זמן אמיתי, ודוגמה אחת שבה הסוכן טעה ותפסתי את זה.</span>',
+    ] },
+    { q: 'מה זה MCP, ואיך השתמשת בו?', a: [
+      'פרוטוקול פתוח שמחבר מודל לכלים ולמקורות מידע בצורה אחידה: שרת MCP חושף כלים, והסוכן קורא להם.',
+      '<span class="fill">להשלים: באילו שרתי MCP אני משתמש בפועל ולמה.</span>',
+      'להכיר את ההבדל בין tool, resource ו-prompt, ואת שיקולי האבטחה: הרשאות, ומה קורה כשתוכן חיצוני מנסה לתת הוראות לסוכן.',
+    ] },
+    { q: 'בנית בעצמך סוכנים?', a: [
+      'כן. ב-Easy Plate יש עוזר קולי שהוא סוכן עם tool-calling מעל Gemini: הוא מחפש מתכון, מתכנן יום ומוסיף לרשימת הקניות דרך ה-repositories של האפליקציה.',
+      'כל קריאת AI עוברת דרך proxy בצד השרת שמחזיק את המפתח ואוכף מכסה יומית לכל משתמש.',
+      'בארגון: איך משתמשים בכלי AI בלי להוציא קוד ומידע רגיש החוצה. להראות שאני מודע לזה.',
+    ] },
+  ] },
+  { g: 'אנטרפרייז, הובלה ועבודה מול לקוח', items: [
+    { q: 'ספר על עבודה בסביבה ארגונית מאובטחת.', a: [
+      'באפליקציות של חברת החשמל: כניסה עם Microsoft SSO וב-GetElectric עם Okta, PKCE ו-MFA, כניסה חוזרת בביומטריה, וטוקנים באחסון מאובטח.',
+      'האפליקציות רצות תחת מדיניות ניהול המכשירים של הארגון.',
+      'זיהוי מיקום מזויף מחוץ לגרסאות פיתוח, וסנכרון זמן מול NTP.',
+      'לא לחשוף פרטים פנימיים מעבר למה שמפורסם באתר.',
+    ] },
+    { q: 'יש לך ניסיון בהובלה?', a: [
+      'ב-Headon ניהלתי וחנכתי מפתח אחד, והובלתי את ישיבות הדרישות מול הלקוח.',
+      'הצגתי דמו למנהלים אצל הלקוח, ושימשתי איש הקשר הטכני שלו.',
+      'ב-Algoretail הובלתי ישיבות דרישות מול לקוחות, הייתי איש הקשר הטכני והדרכתי משתמשים בשטח.',
+      'לפני כן ניהלתי חמש חנויות וכ-50 עובדים. זה לא ניהול הנדסי, אבל זה ניסיון אמיתי בהובלת אנשים.',
+    ] },
+    { q: 'ספר על בעיה טכנית קשה שפתרת.', a: [
+      'אפשרות א: מפות offline. הטכנאים עובדים במקומות בלי קליטה, אז הרצתי שרת HTTP מקומי בתוך האפליקציה שמגיש אריחים וקטוריים ל-MapLibre.',
+      'אפשרות ב: מיקום כשה-GPS נופל. channel ב-Kotlin שקורא נתוני אנטנות GSM, LTE ו-WCDMA וממיר אותם למיקום.',
+      'אפשרות ג: הדפסת מדבקות ב-Algoretail. ציור המדבקה ב-Flutter כדי שתצא מדויקת, והתממשקות למדפסות Zebra דרך Bluetooth ו-Wi-Fi.',
+      'לבחור אחת ולספר אותה לעומק, כולל מה ניסיתי ולא עבד.',
+    ] },
+    { q: 'ספר על טעות שעשית.', a: [
+      '<span class="fill">להשלים: מקרה אמיתי, מה למדתי ומה שיניתי מאז.</span>',
+      'לא לבחור טעות מזויפת מסוג "אני עובד קשה מדי".',
+    ] },
+    { q: 'יש לך שאלות אלינו?', a: [
+      'מה גודל האפליקציה הקיימת, וכמה מפתחי Android יש היום?',
+      'האם כבר הוחלט על אסטרטגיית המעבר, או שזה חלק מהתפקיד?',
+      'מה לוח הזמנים הצפוי למעבר, ואיך ימדדו הצלחה?',
+      'אילו כלי AI מותרים בארגון, ומה המגבלות?',
+      'איך נראה תהליך השחרור היום?',
+    ] },
+  ] },
+];
+
+/* ---------- STUDY LIST ---------- */
+const STUDY = [
+  { g: '1. Native Android ב-Kotlin וב-Java (הפער הגדול)', items: [
+    ['מחזור חיים', 'Activity, Fragment, שינויי configuration, process death ושמירת state.'],
+    ['Kotlin', 'null safety, data ו-sealed classes, extension functions, scope functions, generics, והבדלים מול Java.'],
+    ['Java', 'collections, equals ו-hashCode, generics, exceptions, ומה קורה ב-interop עם Kotlin.'],
+    ['Coroutines ו-Flow', 'suspend, scopes, Dispatchers, structured concurrency, ביטול, StateFlow מול SharedFlow, cold מול hot.'],
+    ['Threads קלאסיים', 'main thread, Handler ו-Looper, Executors, synchronized, volatile, race conditions ו-deadlocks.'],
+    ['Jetpack', 'ViewModel, Room, Navigation, DataStore, WorkManager, Hilt.'],
+    ['UI', 'Jetpack Compose (recomposition, state hoisting, remember) ו-Views ישנים (RecyclerView, ConstraintLayout).'],
+    ['עבודת רקע', 'foreground services, מגבלות רקע לפי גרסת Android, Doze, התראות והרשאות.'],
+    ['Gradle', 'modules, build variants ו-flavors, תלויות, R8 ו-ProGuard.'],
+  ] },
+  { g: '2. מעבר מ-Native ל-Flutter (לב המשרה)', items: [
+    ['Add-to-app', 'הטמעת מודול Flutter באפליקציית Android קיימת: FlutterEngine, FlutterActivity ו-FlutterFragment, חימום מנוע מראש.'],
+    ['Platform channels', 'MethodChannel, EventChannel, BasicMessageChannel, Pigeon לחוזה מוקלד, ו-FFI.'],
+    ['ניווט מעורב', 'מעבר בין מסכי Native למסכי Flutter, deep links, ושיתוף session ו-auth.'],
+    ['אסטרטגיה', 'מעבר הדרגתי מול שכתוב מלא, בחירת המסך הראשון, מדדי הצלחה, ותוכנית חזרה אם משהו נשבר.'],
+    ['עלויות', 'גודל האפליקציה, זמן עלייה, זיכרון של מנוע נוסף, והשפעה על ה-CI.'],
+    ['הצוות', 'הכשרת מפתחי Android ל-Dart, כללי קוד, ו-code review בתקופת המעבר.'],
+  ] },
+  { g: '3. Flutter לעומק', items: [
+    ['שלושת העצים', 'Widget, Element ו-RenderObject, ומה בדיוק קורה ב-build.'],
+    ['צנרת הרינדור', 'build, layout, paint, compositing ו-raster. UI thread מול raster thread, ומה זה Impeller.'],
+    ['Keys ו-lifecycle', 'מתי צריך Key, מחזור החיים של State, ו-InheritedWidget.'],
+    ['Dart', 'event loop, microtasks, Future מול Stream, isolates ו-compute, null safety, mixins ו-extensions.'],
+    ['State management', 'BLoC מול Riverpod מול Provider, ומתי כל אחד.'],
+    ['ניווט', 'go_router, auto_route ו-Navigator 2.0.'],
+  ] },
+  { g: '4. ארכיטקטורה ומודולריות', items: [
+    ['Clean Architecture', 'שכבות, כיוון התלויות, use cases ו-repositories, ומתי זה מוגזם.'],
+    ['SOLID ו-patterns', 'Repository, Factory, Observer, Strategy, Dependency Injection.'],
+    ['מודולריות ב-Flutter', 'פיצול ל-packages, monorepo עם melos, גבולות תלות וגרף תלויות.'],
+    ['מודולריות ב-Android', 'Gradle modules, feature modules, api מול implementation.'],
+    ['System design למובייל', 'offline-first, סנכרון ופתרון קונפליקטים, caching, pagination, עדכון כפוי ו-feature flags.'],
+  ] },
+  { g: '5. ביצועים: CPU, Memory, Rendering', items: [
+    ['Flutter DevTools', 'Performance, CPU profiler, Memory, ו-widget rebuild stats. לתרגל על אפליקציה אמיתית ב-profile mode.'],
+    ['Android Studio Profiler', 'CPU, Memory ו-Energy. LeakCanary, ANR ו-StrictMode.'],
+    ['Rendering', 'jank, תקציב של 16 מילישניות לפריים, rebuilds מיותרים, const, RepaintBoundary, saveLayer.'],
+    ['זיכרון', 'דליפות נפוצות, גודל תמונות, cache, ו-dispose נכון.'],
+    ['זמן עלייה וגודל', 'cold start, deferred loading, tree shaking, פיצול לפי ABI.'],
+    ['להכין מספר', 'מקרה אמיתי אחד שלי עם לפני ואחרי. בלי זה התשובה נשמעת תיאורטית.'],
+  ] },
+  { g: '6. בדיקות ותהליך', items: [
+    ['סוגי בדיקות', 'unit, widget, integration ו-golden. מה שייך לאן ולמה.'],
+    ['כלים', 'bloc_test ו-mocktail ב-Flutter. JUnit, MockK ו-Espresso ב-Android.'],
+    ['GitFlow', 'main, develop, feature, release, hotfix. merge מול rebase, ו-trunk-based כחלופה.'],
+    ['CI/CD', 'GitHub Actions, חתימה, מסלולי הפצה בחנויות, ו-flavors.'],
+    ['Code review', 'מה אני מחפש בסקירה, ואיך נותנים הערות.'],
+  ] },
+  { g: '7. Gen-AI, Agents ו-MCP', items: [
+    ['MCP', 'ארכיטקטורה של client ו-server, tools מול resources מול prompts, ואיך מחברים שרת.'],
+    ['Agents', 'לולאת tool-calling, structured output, מתי סוכן טועה ואיך מגבילים אותו.'],
+    ['עבודה עם סוכני קוד', 'איך אני מנסח משימה, איך אני בודק את הפלט, ומה אני לא נותן לסוכן לעשות.'],
+    ['אבטחה בארגון', 'prompt injection, דליפת קוד ומידע, והרשאות לכלים.'],
+    ['להכין דוגמאות', 'שתי דוגמאות אמיתיות מהעבודה שלי, אחת שהצליחה ואחת שבה תפסתי טעות.'],
+  ] },
+  { g: '8. הסיפורים שלי (לתרגל בקול)', items: [
+    ['המעבר ל-Flutter ב-Headon', 'הסיפור הכי חשוב למשרה. לדעת אותו עם מספרים: היקף, זמן, קשיים.'],
+    ['מפות offline ב-Sharvit', 'הבעיה, הפתרון עם השרת המקומי, ומה ניסיתי קודם.'],
+    ['מיקום בלי GPS ב-GetElectric', 'ה-channel ב-Kotlin לאנטנות סלולריות.'],
+    ['הדפסה ל-Zebra ב-Algoretail', 'ציור המדבקה ב-Flutter, Bluetooth ו-Wi-Fi.'],
+    ['הובלה ולקוחות', 'ישיבות דרישות, דמו למנהלים, חניכת מפתח.'],
+    ['ארבע התשובות הקשות', 'Native, תואר, פרויקטים אישיים ושנות ניסיון. לתרגל עד שהן יוצאות קצרות ורגועות.'],
+  ] },
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+document.getElementById('jobsList').innerHTML = JOBS.map(j => `
+  <details>
+    <summary><span>${esc(j.title)} <span class="tag">${esc(j.company)}</span><br><span class="meta">${esc(j.note || '')}</span></span></summary>
+    <div class="body">
+      <p class="plabel">המודעה כפי שפורסמה ב-LinkedIn</p>
+      ${j.posting ? `<div class="posting orig">${esc(j.posting)}</div>` : `<div class="posting wait">הנוסח המקורי עדיין לא הוזן. צריך להדביק כאן את טקסט המודעה מ-LinkedIn, אחד לאחד.</div>`}
+      <p class="plabel">אותה מודעה בעברית</p>
+      <div class="posting">${esc(j.postingHe)}</div>
+      <p class="meta">${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener">המודעה ב-LinkedIn</a> · ` : ''}<a href="${esc(j.cv)}" target="_blank" rel="noopener">הקו"ח שנשלח למשרה</a> · <a href="${esc(j.site)}" target="_blank" rel="noopener">גרסת האתר למשרה</a></p>
+    </div>
+  </details>`).join('');
+
+document.getElementById('qaList').innerHTML = QA.map(g => `
+  <h3>${esc(g.g)}</h3>
+  ${g.items.map(i => `<details><summary><span>${esc(i.q)}${i.hard ? ' <span class="tag hard">קשה</span>' : ''}</span></summary><div class="body"><ul>${i.a.map(x => `<li>${x}</li>`).join('')}</ul></div></details>`).join('')}`).join('');
+
+document.getElementById('studyList').innerHTML = STUDY.map(g => `
+  <h3>${esc(g.g)}</h3>
+  <ul class="study">${g.items.map(([t, d]) => `<li><b>${esc(t)}:</b> ${esc(d)}</li>`).join('')}</ul>`).join('');
+</script>
+</body>
+</html>

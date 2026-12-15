@@ -1296,6 +1296,7 @@ if (!window.HE) LANG = 'en';
 let ROLE = 'main';
 try {
   const r = new URLSearchParams(location.search).get('role');
+  if (r === 'jobs') location.replace('jobs/'); // separate file, not linked from anywhere and not indexed
   if (r === 'fde' || r === 'studio') ROLE = r;
 } catch (_) {}
 const VARIANT = ROLE === 'fde' ? FDE : ROLE === 'main' ? MAIN : null;
