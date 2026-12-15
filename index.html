@@ -300,6 +300,8 @@ const PROJECTS = [
     kind: 'Own product · B2B SaaS · Launching soon',
     year: '2026',
     tagline: 'Agents that find local businesses with broken websites, show them the fixed version live, and start the conversation on WhatsApp.',
+    problem: 'Web agencies and freelancers spend hours hunting for clients, and a cold message saying “your site needs work” gets ignored. Small businesses rarely know what is wrong with their own website.',
+    solution: 'LeadWeaver finds local businesses with real problems on their sites, shows each one a live, fixed version of its own homepage, and opens the conversation on WhatsApp. The agency gets leads that have already seen the value.',
     summary: [
       'LeadWeaver is a SaaS for digital agencies and freelance web builders. A pipeline of five agents finds local businesses, audits their websites, writes a personalised Hebrew message, builds a live before-and-after demo of their own homepage with the problems fixed, and sends it through the WhatsApp Cloud API.',
       'It is a full product, not a prototype: autopilot with quiet hours and quotas, branded quotes, downloadable fix packs, webhooks for five billing providers, income-and-expense books, a 30-language dashboard and public site, a companion Flutter app for iOS and Android, and separate dev, staging and production environments.',
@@ -375,6 +377,8 @@ const PROJECTS = [
     kind: 'Own product · Live on App Store & Google Play',
     year: '2025 — now',
     tagline: 'An AI kitchen app that turns a photo, a link or a TikTok into a recipe, then plans the week and writes the grocery list.',
+    problem: 'Recipes are scattered across screenshots, links, cookbooks and saved reels, so they are never there when it is time to cook. Deciding what to eat every day and what to buy for it takes more effort than the cooking.',
+    solution: 'Easy Plate turns a photo, a link or a video into a clean recipe in one place. From those recipes it plans the week, builds one grocery list and helps by voice while you cook.',
     summary: [
       'Easy Plate is a full consumer product I designed, built and operate on my own: a Flutter app on iOS and Android, a React web app, an SEO landing site and a serverless backend of around fifty Cloud Functions.',
       'Users import recipes from almost anywhere — a photographed cookbook page, a PDF, a website, an Instagram reel — into personal recipe books with a page-flip UI. From there they plan weekly menus, get one combined grocery list, see per-serving nutrition, scan receipts into a personal price book, and cook hands-free with Shefi, a voice assistant that answers to “Hey Shefi”. Around that sit a community feed and forum, daily rewards and streaks, and a WhatsApp bot that adds to the grocery list.',
@@ -456,6 +460,8 @@ const PROJECTS = [
     kind: 'Own product · Closed testing',
     year: '2024 — now',
     tagline: 'Build a birthday surprise for the person you love — and let them unwrap it on their phone or their watch.',
+    problem: 'A personal birthday gift takes a lot of work: collecting photos, videos and greetings and putting them together into something that feels special. Most people end up sending one message in a chat.',
+    solution: 'Easy Birthday lets you build the surprise step by step — photos, videos, letters, games and an AI-written greeting. The person you made it for unwraps it on their phone or watch, one reveal at a time.',
     summary: [
       'Easy Birthday lets you assemble a personal surprise: photos and videos, written messages, a wish list, a calendar of your dates, a quiz and a memory game, and an AI-written greeting. A family mode adds a time capsule, parent coupons, letters to the baby and milestones. Your partner opens it as a sequence of reveals with confetti and flip cards.',
       'The same event document is live-synced between creator and recipient, and a Wear OS companion app signs in by asking the phone, so the surprise can be opened on the wrist.',
@@ -520,6 +526,8 @@ const PROJECTS = [
     kind: 'Own product · In development',
     year: '2026',
     tagline: 'An offline lyrics library for live performers — download an artist once, then find and read any song on stage with no signal.',
+    problem: 'Singers and musicians need lyrics on stage, exactly where reception is poor and there is no time to search. Lyrics sites need a connection, show ads and are hard to read in the dark.',
+    solution: 'EasyStage downloads whole artists and albums to the device ahead of time. On stage any song is found in a second, even from one remembered line, and shown large on a dark screen with no network.',
     summary: [
       'EasyStage is built for singers and players who need lyrics in places with bad reception. Pick artists, whole catalogs or single albums, and the app saves the songs and their lyrics on the device. From then on, everything works offline.',
       'You can search by title, by artist or by any line you remember from the song, with Hebrew spelling variants handled for you. Stage mode shows the lyrics large, in the dark, with the screen kept awake. You can swipe between songs and resize the text with a pinch.',
@@ -576,6 +584,76 @@ const PROJECTS = [
   },
 
   {
+    slug: 'easy-remote',
+    name: 'easyRemote',
+    icon: null,
+    emoji: '🎛️',
+    monogram: 'ER',
+    kind: 'Own product · Open source',
+    year: '2026',
+    tagline: 'One fast, ad-free remote for the whole smart home — devices, timers and electricity cost, with home-screen widgets that work when the app is closed.',
+    problem: 'Smart-home apps are slow and full of ads, and reaching one switch takes several screens. Every brand has its own app, and there is no simple way to see what a device costs to run.',
+    solution: 'easyRemote is one fast, ad-free remote for the whole home: devices, timers, weekly programs and electricity cost. It talks directly to your own Home Assistant server or to Smart Life, and its home-screen widgets work even when the app is closed.',
+    summary: [
+      'easyRemote is a smart-home controller I built for my own home. It talks directly to a Home Assistant server over WebSocket and REST, with no third-party cloud in between. For homes without Home Assistant it controls Smart Life devices through Tuya’s OpenAPI.',
+      'It covers the daily flow: rooms and favourites, air conditioners, lights, curtains and a boiler with auto-off, one-time timers and weekly programs, scenes, electricity use and cost in shekels, sharing the home by QR code, and native widgets on Android and iOS.',
+    ],
+    role: 'Sole developer · product, design & engineering',
+    contribution: ['Product definition', 'UI / UX design', 'Architecture', 'Flutter development', 'Native Android & iOS widgets', 'Home Assistant & Tuya integration'],
+    platforms: ['Android', 'iOS', 'Home-screen widgets'],
+    status: 'In personal use · open source',
+    links: {
+      github: 'https://github.com/KobyMashiach/easy_remote',
+      soon: 'In personal use — not in the stores yet',
+    },
+    metrics: [
+      { v: '2', k: 'Backends behind one device model' },
+      { v: '3', k: 'Native widget types on each platform' },
+      { v: '0', k: 'Ads in the app' },
+      { v: 'He / En', k: 'RTL and LTR' },
+    ],
+    highlights: [
+      { t: 'One connection, always live', d: 'A single WebSocket to Home Assistant carries state and commands. It reconnects by itself, pings to stay alive, and moves from the local address to the remote one when you leave the house.' },
+      { t: 'Sign in without keeping the password', d: 'The app finds the server on the local network with mDNS and runs Home Assistant’s own login flow, including two-factor. It keeps only a revocable long-lived token named easyRemote.' },
+      { t: 'Schedules that survive the phone', d: 'With Home Assistant, timers, scenes and the boiler auto-off are saved as automations on the server, so they run when the phone is off. One-time timers clean up after themselves.' },
+      { t: 'Two backends, one app', d: 'A Tuya OpenAPI client and a mapper present Smart Life devices as the same entities the rest of the app uses — switches, lights, curtains, air conditioners, IR hubs and a boiler.' },
+      { t: 'Widgets without the Flutter engine', d: 'List, grid and boiler widgets are written natively in Jetpack Glance and WidgetKit. They call the server directly, following a written contract between the Flutter side and the native side.' },
+      { t: 'What the boiler costs', d: 'Power and current are read live, and usage is turned into shekels by day, week, month and year from the price per kWh. The screen says so when the data is partial.' },
+    ],
+    architecture: [
+      { name: 'Presentation', items: ['flutter_bloc', 'go_router', 'slang · He / En', 'Floating nav dock'] },
+      { name: 'Domain', items: ['Feature-first clean architecture', 'freezed models', 'One device model for both backends'] },
+      { name: 'Data', items: ['WebSocket + REST · Home Assistant', 'Tuya OpenAPI client', 'Hive CE', 'Dio'] },
+      { name: 'Native', items: ['Kotlin · Jetpack Glance widgets', 'Swift · WidgetKit', 'home_widget bridge'] },
+    ],
+    challenges: [
+      { p: 'A widget has to work when the app is not running.', s: 'The widgets are native and hold their own small API clients, so a tap reaches the server without starting Flutter.' },
+      { p: 'Home Assistant and Tuya describe devices in completely different ways.', s: 'A mapping layer turns Tuya devices into the same entities as Home Assistant, so every screen is written once.' },
+      { p: 'A timer that lives on the phone dies with the phone.', s: 'With Home Assistant, schedules are stored on the server as automations with an easyremote_ prefix, and the app only edits them.' },
+    ],
+    stack: {
+      'Mobile': ['Flutter', 'Dart', 'flutter_bloc', 'go_router', 'freezed', 'Hive CE', 'slang'],
+      'Smart home': ['Home Assistant', 'Tuya OpenAPI', 'WebSocket', 'mDNS (nsd)'],
+      'Native': ['Kotlin', 'Jetpack Glance', 'Swift', 'WidgetKit'],
+      'Quality': ['bloc_test', 'mocktail'],
+    },
+    screens: {
+      frame: 'phone',
+      items: [
+        { src: 'assets/screens/easy-remote/01_home.jpg', cap: 'Home — favourites', capHe: 'הבית — מועדפים' },
+        { src: 'assets/screens/easy-remote/02_boiler.jpg', cap: 'Boiler with auto-off', capHe: 'בוילר עם כיבוי אוטומטי' },
+        { src: 'assets/screens/easy-remote/03_climate.jpg', cap: 'Air conditioner', capHe: 'מזגן' },
+        { src: 'assets/screens/easy-remote/04_energy.jpg', cap: 'Electricity use and cost', capHe: 'צריכת חשמל ועלות' },
+        { src: 'assets/screens/easy-remote/05_program.jpg', cap: 'Weekly program editor', capHe: 'עריכת תוכנית שבועית' },
+        { src: 'assets/screens/easy-remote/06_timers.jpg', cap: 'All timers in the home', capHe: 'כל הטיימרים בבית' },
+        { src: 'assets/screens/easy-remote/07_smart_actions.jpg', cap: 'Smart actions', capHe: 'פעולות חכמות' },
+        { src: 'assets/screens/easy-remote/08_widgets.jpg', cap: 'Home-screen widgets', capHe: 'ווידג׳טים למסך הבית' },
+        { src: 'assets/screens/easy-remote/09_settings.jpg', cap: 'Settings', capHe: 'הגדרות' },
+      ],
+    },
+  },
+
+  {
     slug: 'easy-plane-3d',
     name: 'Easy Plane 3D',
     icon: null,
@@ -584,6 +662,8 @@ const PROJECTS = [
     kind: 'Side project · AI + 3D',
     year: '2026',
     tagline: 'Drop photos and a video walkthrough of an apartment — get a floor plan on a tile grid, the real finishes, and a 3D walk you can take.',
+    problem: 'It is hard to picture an apartment from a set of photos, and harder to plan furniture or a renovation without a floor plan. Measuring and drawing one by hand takes hours.',
+    solution: 'Easy Plane 3D takes photos and a video walkthrough and produces a floor plan with real dimensions, the actual finishes and a 3D walk through the rooms. Furniture can be tried in place before anything is bought.',
     summary: [
       'Easy Plane 3D turns apartment photos and video walkthroughs into three synchronised views: a precise 2D architectural plan on a tile grid sized to the apartment’s real floor tiles (60 × 60 cm by default), a 2D visual layout that reflects the real floor materials, wall colours and feature walls, and a 3D walkthrough with top-down, orbit and first-person modes.',
       'With an API key every upload is scanned by a two-stage AI pipeline: a fast vision model describes each photo and video chunk, and a reasoning model merges the findings into one apartment — rooms, openings, per-wall finishes and fixtures. Without a key it still works end to end in manual mode.',
@@ -649,6 +729,8 @@ const PROJECTS = [
     kind: 'Side project · Automation',
     year: '2026',
     tagline: 'A rental hunter that reads the photos too — and only emails the apartments worth seeing.',
+    problem: 'Rental listings are spread over Yad2, Facebook and Telegram, and the good ones are gone within hours. Most listings turn out to be irrelevant only after opening every photo.',
+    solution: 'Apartment Hunter scans all the sources every hour, filters by the search criteria and has AI look at the photos as well. Only apartments worth seeing arrive by email, each one once.',
     summary: [
       'Built for my sister, who was searching for an apartment: it scrapes Yad2, Facebook Marketplace and groups, and public Telegram channels every hour, filters by city, price, rooms and floor, and then asks Gemini vision to reject listings with things she didn’t want — terrazzo floors, basements, damp — with the evidence written back in Hebrew.',
       'It runs on a home machine on purpose (the sources block cloud IPs), has a Streamlit UI a non-technical user can drive, sends matches instantly or as one daily digest, and never sends the same apartment twice.',
@@ -840,7 +922,7 @@ const UI = {
     'hero.cta': 'See the work',
     'stat.years': 'years in mobile', 'stat.products': 'products in this portfolio', 'stat.surfaces': 'surfaces: phone, tablet, watch, web', 'stat.langs': 'UI languages, RTL native',
     'hero.shipping': 'Now shipping', 'hero.shippingLine': 'Easy Plate AI · App Store & Google Play',
-    'work.label': 'Selected work', 'work.title': `Eight products, from the electric grid ${m('to the dinner table.')}`,
+    'work.label': 'Selected work', 'work.title': `Nine products, from the electric grid ${m('to the dinner table.')}`,
     'flag.label': 'Flagship · end-to-end', 'flag.title': `One engineer.<br>${sg('A whole product.')}`,
     'flag.points': ['Flutter app with native widgets, share extension and a wake-word assistant', 'Serverless backend with AI proxy, quotas and billing webhooks', 'Web app, SEO site in five languages and an admin console', 'Subscriptions, ads and remote feature flags in production'],
     'flag.cta': 'Read the case study',
@@ -864,7 +946,7 @@ const UI = {
     'p.restrictedTitle': 'Screenshots withheld',
     'p.restricted': 'This is an internal Israel Electric Corp. system. Under the organisation’s information-security policy, screens from the app may not be published. I’m happy to walk through the product and my part in it in an interview.',
     'p.video': 'Video', 'p.videoTitle': `See it ${s('run.')}`,
-    'p.overview': 'Overview',
+    'p.overview': 'Overview', 'p.problem': 'The problem', 'p.solution': 'The solution',
     'p.arch': 'Architecture', 'p.archTitle': `How it is ${s('put together.')}`,
     'p.eng': 'Engineering', 'p.engTitle': `Hard problems ${m('and how they were solved.')}`,
     'p.problem': 'Problem', 'p.approach': 'Approach',
@@ -884,7 +966,7 @@ const UI = {
     'hero.cta': 'לעבודות',
     'stat.years': 'שנים במובייל', 'stat.products': 'מוצרים בתיק העבודות', 'stat.surfaces': 'משטחים: טלפון, טאבלט, שעון, ווב', 'stat.langs': 'שפות ממשק, כולל RTL',
     'hero.shipping': 'באוויר עכשיו', 'hero.shippingLine': 'Easy Plate AI · App Store & Google Play',
-    'work.label': 'עבודות נבחרות', 'work.title': `שמונה מוצרים, מרשת החשמל ${m('ועד שולחן האוכל.')}`,
+    'work.label': 'עבודות נבחרות', 'work.title': `תשעה מוצרים, מרשת החשמל ${m('ועד שולחן האוכל.')}`,
     'flag.label': 'מוצר הדגל · מקצה לקצה', 'flag.title': `מפתח אחד.<br>${sg('מוצר שלם.')}`,
     'flag.points': ['אפליקציית Flutter עם ווידג׳טים נייטיב, Share Extension ועוזר עם מילת הפעלה', 'Backend ללא שרתים עם פרוקסי AI, מכסות ו-webhooks לחיוב', 'אפליקציית ווב, אתר SEO בחמש שפות וקונסולת ניהול', 'מנויים, מודעות ופיצ׳ר פלאגים מרחוק בפרודקשן'],
     'flag.cta': 'לסיפור המלא',
@@ -908,7 +990,7 @@ const UI = {
     'p.restrictedTitle': 'צילומי מסך לא מפורסמים',
     'p.restricted': 'זו מערכת פנימית של חברת החשמל. לפי מדיניות אבטחת המידע של הארגון אסור לפרסם מסכים מהאפליקציה. אשמח להציג את המוצר ואת החלק שלי בו בראיון.',
     'p.video': 'וידאו', 'p.videoTitle': `לראות את זה ${s('רץ.')}`,
-    'p.overview': 'סקירה',
+    'p.overview': 'סקירה', 'p.problem': 'הבעיה', 'p.solution': 'הפתרון',
     'p.arch': 'ארכיטקטורה', 'p.archTitle': `איך זה ${s('בנוי.')}`,
     'p.eng': 'הנדסה', 'p.engTitle': `בעיות קשות ${m('ואיך פתרתי אותן.')}`,
     'p.problem': 'בעיה', 'p.approach': 'הפתרון',
@@ -1489,6 +1571,8 @@ function viewProject(raw) {
         <div class="lg:col-span-4">
           <p class="reveal label">${t('p.overview')}</p>
           <div class="reveal mt-5 space-y-5 text-[16px] leading-relaxed text-fog-300 lg:sticky lg:top-28">
+            ${p.problem ? `<p><strong class="font-medium text-white">${t('p.problem')}:</strong> ${esc(p.problem)}</p>` : ''}
+            ${p.solution ? `<p><strong class="font-medium text-white">${t('p.solution')}:</strong> ${esc(p.solution)}</p>` : ''}
             ${p.summary.map(x => `<p>${esc(x)}</p>`).join('')}
           </div>
         </div>
