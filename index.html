@@ -920,6 +920,101 @@ const UI = {
 };
 
 /* ==========================================================================
+   FDE VERSION (?role=fde)
+   Only what differs from the default site. Anything missing here falls back
+   to UI / EXPERTISE / PRINCIPLES above.
+   ========================================================================== */
+
+const FDE = {
+  cv: 'assets/cv/Koby-Mashiach-CV-FDE.pdf',
+  order: ['leadweaver', 'sharvit', 'get-electric', 'apartment-hunter', 'easy-plate', 'easy-plane-3d', 'easy-birthday', 'easy-stage'],
+  ui: {
+    en: {
+      'doc.title': 'Koby Mashiach — Senior Software Engineer, forward-deployed',
+      'role': 'Senior Software Engineer', 'focus': 'Forward-deployed · AI · Mobile',
+      'hero.h1': `Close to ${sg('the customer,')}<br class="hidden sm:block"> ${m('from first meeting')}<br class="hidden sm:block"> ${s('to production.')}`,
+      'hero.p': `${ME.years} years of building software end to end: field apps for Israel Electric’s crews, specified in sessions with the client, and AI products I designed, built and run on my own. For five of those years I also managed five photo stores, so customers and operations are familiar ground.`,
+      'stats': [[ME.years + '', 'years building software'], ['8', 'products in this portfolio'], ['2', 'enterprise apps in production'], ['5', 'stores managed, 2018–2023']],
+      'work.title': `Eight products, ${m('each built around someone’s real working day.')}`,
+      'exp.title': `What I bring to a customer ${m('on day one.')}`,
+      'pr.title': `From a first meeting ${m('to something')} ${s('running.')}`,
+      'about.title': `Engineer by training, ${s('close to the customer')} ${m('by background.')}`,
+      'about.p': [
+        `I’m Koby Mashiach <span class="text-fog-500">(קובי משיח)</span>, a software engineer with ${ME.years} years of building products end to end: mobile, backend and AI.`,
+        'By day I build enterprise field apps for the Israel Electric Corp. — offline queues, offline maps, corporate SSO — and take part in the design, the architecture, the specification and the requirement sessions with the client. In my own time I take my own products, published as <span class="text-white">KH Easy Dev</span>, from a blank repo to production: agents, backend, infrastructure, billing and the store listing.',
+        'From 2018 to 2023, alongside my studies and my first software projects, I managed five photo stores. That is where I learned to listen to customers, lead staff and keep an operation running. I bring the same habits to every deployment.',
+      ],
+      'facts': [['Role', 'Senior Software Engineer · forward-deployed work'], ['Experience', `${ME.years} years building software`], ['Operations', 'Managed 5 photo stores · 2018–2023'], ['Education', 'Software Practical Engineer'], ['Languages', 'Hebrew · English'], ['Based in', 'Israel']],
+      'contact.title': `Looking for my next role<br>${sg('close to the customer.')}`,
+      'contact.open': 'Open to Forward Deployed Engineer roles',
+      'p.angle': 'Forward-deployed angle',
+    },
+    he: {
+      'doc.title': 'קובי משיח — מהנדס תוכנה בכיר, Forward Deployed',
+      'role': 'מהנדס תוכנה בכיר', 'focus': 'Forward Deployed · AI · Mobile',
+      'hero.h1': `אני בונה ${sg('לצד הלקוח,')}<br class="hidden sm:block"> ${m('מהפגישה הראשונה')}<br class="hidden sm:block"> ${s('ועד פרודקשן.')}`,
+      'hero.p': `${ME.years} שנים של בניית תוכנה מקצה לקצה: אפליקציות שטח לצוותי חברת החשמל, שאופיינו בישיבות עם הלקוח, ומוצרי AI שעיצבתי, בניתי ואני מפעיל בעצמי. בחמש מהשנים האלה גם ניהלתי חמש חנויות צילום, כך שלקוחות ותפעול הם מגרש מוכר.`,
+      'stats': [[ME.years + '', 'שנים של בניית תוכנה'], ['8', 'מוצרים בתיק העבודות'], ['2', 'אפליקציות ארגוניות בפרודקשן'], ['5', 'חנויות צילום בניהולי']],
+      'work.title': `שמונה מוצרים, ${m('כל אחד נבנה סביב יום עבודה אמיתי של מישהו.')}`,
+      'exp.title': `מה אני מביא ללקוח ${m('כבר מהיום הראשון.')}`,
+      'pr.title': `מפגישה ראשונה ${m('ועד משהו')} ${s('שרץ.')}`,
+      'about.title': `הנדסאי בהכשרה, ${s('קרוב ללקוח')} ${m('מהרקע.')}`,
+      'about.p': [
+        `אני קובי משיח, מהנדס תוכנה עם ${ME.years} שנות ניסיון בבניית מוצרים מקצה לקצה: מובייל, backend ו-AI.`,
+        'ביום-יום אני בונה אפליקציות שטח ארגוניות לחברת החשמל — תורי offline, מפות offline, SSO ארגוני — ולוקח חלק בעיצוב, בארכיטקטורה, באפיון ובישיבות הדרישות מול הלקוח. בזמני הפנוי אני לוקח מוצרים משלי, שמתפרסמים תחת השם <span class="text-white">KH Easy Dev</span>, מ-repo ריק ועד פרודקשן: סוכנים, backend, תשתית, חיוב ועמוד החנות.',
+        'בין 2018 ל-2023, במקביל ללימודים ולפרויקטי התוכנה הראשונים שלי, ניהלתי חמש חנויות צילום. שם למדתי להקשיב ללקוחות, להוביל צוות ולהחזיק תפעול שעובד. את אותם הרגלים אני מביא לכל הטמעה.',
+      ],
+      'facts': [['תפקיד', 'מהנדס תוכנה בכיר · Forward Deployed'], ['ניסיון', `${ME.years} שנים בבניית תוכנה`], ['תפעול', 'ניהול 5 חנויות צילום · 2018 עד 2023'], ['השכלה', 'הנדסאי תוכנה'], ['שפות', 'עברית · אנגלית'], ['מיקום', 'ישראל']],
+      'contact.title': `מחפש את התפקיד הבא שלי,<br>${sg('קרוב ללקוח.')}`,
+      'contact.open': 'פתוח להצעות לתפקידי Forward Deployed Engineer',
+      'p.angle': 'הזווית של FDE',
+    },
+  },
+  expertise: {
+    en: [
+      { t: 'Discovery & scoping', d: 'Turning a conversation into a spec someone can build.', items: ['Requirement sessions with clients', 'Technical design documents', 'Feature specification', 'Non-technical users', 'Scope and trade-offs', 'Live demos'] },
+      { t: 'AI & agents', d: 'LLM features that hold up outside the demo.', items: ['Tool-calling agents', 'Multimodal Gemini', 'Structured output', 'Model fallback chains', 'Quotas & cost control', 'Prompts tested against evidence'] },
+      { t: 'Integration', d: 'Getting into the systems a customer already has.', items: ['REST APIs & webhooks', 'Okta · Microsoft SSO', 'Billing providers', 'WhatsApp Cloud API', 'Scraping & data extraction', 'Mobile device management'] },
+      { t: 'Full-stack delivery', d: 'One engineer from the database to the screen.', items: ['Python · FastAPI', 'Node · Cloud Functions', 'React · TypeScript', 'Flutter · Kotlin · Swift', 'Postgres · Firestore', 'Terraform · AWS'] },
+      { t: 'Field reliability', d: 'Software for basements, substations and bad signal.', items: ['Offline-first', 'Outbox / replay queues', 'Offline maps', 'Background location', 'Logs a user can send', 'Forced updates & flags'] },
+      { t: 'Customers & operations', d: 'Five years of managing stores taught me the other side of the counter.', items: ['Managed 5 photo stores', 'Staff & daily operations', 'Face-to-face customer service', 'Mentoring a developer', 'Hebrew · English', 'Release & support'] },
+    ],
+    he: [
+      { t: 'גילוי ואפיון', d: 'להפוך שיחה למסמך שאפשר לבנות ממנו.', items: ['ישיבות דרישות מול לקוח', 'מסמכי תכנון טכני', 'אפיון פיצ׳רים', 'משתמשים לא טכניים', 'היקף ופשרות', 'דמו חי'] },
+      { t: 'AI וסוכנים', d: 'יכולות LLM שמחזיקות מעמד גם מחוץ לדמו.', items: ['סוכנים עם כלים', 'Gemini מולטימודלי', 'Structured output', 'שרשרת fallback בין מודלים', 'מכסות ובקרת עלויות', 'פרומפטים שנבדקו מול ראיות'] },
+      { t: 'אינטגרציות', d: 'להתחבר למערכות שכבר קיימות אצל הלקוח.', items: ['REST APIs ו-webhooks', 'Okta · Microsoft SSO', 'ספקי חיוב', 'WhatsApp Cloud API', 'Scraping וחילוץ נתונים', 'ניהול מכשירים ניידים'] },
+      { t: 'פיתוח Full-stack', d: 'מהנדס אחד, ממסד הנתונים ועד המסך.', items: ['Python · FastAPI', 'Node · Cloud Functions', 'React · TypeScript', 'Flutter · Kotlin · Swift', 'Postgres · Firestore', 'Terraform · AWS'] },
+      { t: 'אמינות בשטח', d: 'תוכנה למרתפים, לתחנות משנה ולקליטה גרועה.', items: ['Offline-first', 'תורי outbox / replay', 'מפות אופליין', 'מיקום ברקע', 'לוגים שהמשתמש שולח', 'עדכון כפוי ופיצ׳ר פלאגים'] },
+      { t: 'לקוחות ותפעול', d: 'חמש שנים של ניהול חנויות לימדו אותי את הצד השני של הדלפק.', items: ['ניהול 5 חנויות צילום', 'צוות ותפעול יומיומי', 'שירות לקוחות פנים מול פנים', 'חניכת מפתח', 'עברית · אנגלית', 'שחרור גרסאות ותמיכה'] },
+    ],
+  },
+  principles: {
+    en: [
+      { n: '01', t: 'Start in the room.', d: 'Requirements come from the people doing the job. At Israel Electric I took part in the sessions with the client and wrote the design documents before the code.' },
+      { n: '02', t: 'Show it working.', d: 'A running demo settles more than a slide deck. LeadWeaver makes its case by rebuilding the prospect’s own homepage, live.' },
+      { n: '03', t: 'Fit their constraints.', d: 'Corporate SSO, device management, no signal, sources that block cloud IPs. The deployment has to work where the customer actually is.' },
+      { n: '04', t: 'Stay for production.', d: 'Feature flags, logs a user can send, forced updates and quotas: the tools for running it after launch day.' },
+    ],
+    he: [
+      { n: '01', t: 'מתחילים בחדר.', d: 'הדרישות מגיעות מהאנשים שעושים את העבודה. בחברת החשמל השתתפתי בישיבות מול הלקוח וכתבתי את מסמכי התכנון לפני הקוד.' },
+      { n: '02', t: 'מראים שזה עובד.', d: 'דמו שרץ מכריע יותר ממצגת. LeadWeaver משכנע בכך שהוא בונה מחדש את דף הבית של הלקוח הפוטנציאלי, בשידור חי.' },
+      { n: '03', t: 'מתאימים לאילוצים שלהם.', d: 'SSO ארגוני, ניהול מכשירים, אין קליטה, מקורות שחוסמים כתובות IP של ענן. ההטמעה חייבת לעבוד איפה שהלקוח באמת נמצא.' },
+      { n: '04', t: 'נשארים לפרודקשן.', d: 'פיצ׳ר פלאגים, לוגים שהמשתמש שולח, עדכון כפוי ומכסות: הכלים להפעלה אחרי יום ההשקה.' },
+    ],
+  },
+  angle: {
+    'leadweaver': { en: 'Built around a customer’s workflow from end to end: agents, integrations with WhatsApp and five billing providers, compliance with local law, and an AWS deployment I run myself.', he: 'נבנה סביב תהליך העבודה של הלקוח מקצה לקצה: סוכנים, אינטגרציות ל-WhatsApp ולחמישה ספקי חיוב, עמידה בחוק המקומי והטמעה ב-AWS שאני מפעיל בעצמי.' },
+    'sharvit': { en: 'Specified in requirement sessions with the client and built for crews in the field, inside the organisation’s identity and device-management rules.', he: 'אופיין בישיבות דרישות מול הלקוח ונבנה לצוותים בשטח, בתוך כללי הזהות וניהול המכשירים של הארגון.' },
+    'get-electric': { en: 'Enterprise sign-in, logs a technician can send from the app and forced updates, so a field workforce can be supported from a distance.', he: 'כניסה ארגונית, לוגים שטכנאי שולח מתוך האפליקציה ועדכון כפוי, כדי שאפשר יהיה לתמוך בכוח עבודה בשטח מרחוק.' },
+    'apartment-hunter': { en: 'A full deployment in miniature: requirements from one non-technical user, a tool she drives herself, and hosting chosen around what the data sources allow.', he: 'הטמעה שלמה בקטן: דרישות ממשתמשת אחת לא טכנית, כלי שהיא מפעילה בעצמה ואירוח שנבחר לפי מה שמקורות המידע מאפשרים.' },
+    'easy-plate': { en: 'A product I operate in production: quotas, billing, support chat, feature flags and an admin console. This is the day-two work every deployment needs.', he: 'מוצר שאני מפעיל בפרודקשן: מכסות, חיוב, צ׳אט תמיכה, פיצ׳ר פלאגים וקונסולת ניהול. זו העבודה של היום שאחרי ההשקה, שכל הטמעה צריכה.' },
+    'easy-plane-3d': { en: 'When the AI is unsure it asks the user targeted questions and does not guess. I would use the same pattern for any customer’s messy input.', he: 'כשה-AI לא בטוח הוא שואל את המשתמש שאלות ממוקדות ולא מנחש. באותו דפוס הייתי משתמש לכל קלט מבולגן של לקוח.' },
+    'easy-birthday': { en: 'Purchases, media uploads and two devices that must stay in sync: reliability problems solved for non-technical users.', he: 'רכישות, העלאת מדיה ושני מכשירים שחייבים להישאר מסונכרנים: בעיות אמינות שנפתרו עבור משתמשים לא טכניים.' },
+    'easy-stage': { en: 'Designed around one constraint from the user’s world: there is no signal on stage. Every other decision follows from it.', he: 'תוכנן סביב אילוץ אחד מהעולם של המשתמש: על הבמה אין קליטה. כל שאר ההחלטות נגזרות ממנו.' },
+  },
+};
+
+/* ==========================================================================
    LANGUAGE
    English by default. ?lang=he or the switch picks Hebrew; the choice is
    remembered on this device only.
@@ -933,7 +1028,21 @@ try {
 } catch (_) {}
 if (!window.HE) LANG = 'en';
 
-const t = k => (UI[LANG] && UI[LANG][k] !== undefined ? UI[LANG][k] : UI.en[k]);
+/* ROLE
+   The default site presents the mobile work. ?role=fde (also reachable at
+   /fde/) lays the FDE copy below over it: wording, project order, expertise,
+   the per-project angle and the CV link. The query string survives the hash
+   routing, so the whole visit stays in that version. */
+let ROLE = 'mobile';
+try { if (new URLSearchParams(location.search).get('role') === 'fde') ROLE = 'fde'; } catch (_) {}
+
+const t = k => {
+  if (ROLE === 'fde') {
+    const f = FDE.ui[LANG] && FDE.ui[LANG][k] !== undefined ? FDE.ui[LANG][k] : undefined;
+    if (f !== undefined) return f;
+  }
+  return UI[LANG] && UI[LANG][k] !== undefined ? UI[LANG][k] : UI.en[k];
+};
 
 // a project with its Hebrew fields laid over the English ones
 function loc(p) {
@@ -949,8 +1058,13 @@ function loc(p) {
   };
 }
 const capOf = it => (LANG === 'he' && it.capHe) || it.cap;
-const expertise = () => (LANG === 'he' && window.HE ? HE.expertise : EXPERTISE);
-const principles = () => (LANG === 'he' && window.HE ? HE.principles : PRINCIPLES);
+const expertise = () => (ROLE === 'fde' ? FDE.expertise[LANG] : LANG === 'he' && window.HE ? HE.expertise : EXPERTISE);
+const principles = () => (ROLE === 'fde' ? FDE.principles[LANG] : LANG === 'he' && window.HE ? HE.principles : PRINCIPLES);
+
+if (ROLE === 'fde') {
+  ME.cv = FDE.cv;
+  PROJECTS.sort((a, b) => FDE.order.indexOf(a.slug) - FDE.order.indexOf(b.slug));
+}
 
 /* ==========================================================================
    HELPERS
@@ -1094,12 +1208,12 @@ function viewHome() {
           <a href="mailto:${ME.email}" class="btn btn-ghost ltr">${esc(ME.email)}</a>
         </div>
         <dl class="reveal mt-16 grid max-w-[620px] grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4">
-          ${[
+          ${(t('stats') || [
             [ME.years + '', t('stat.years')],
             [PROJECTS.length + '', t('stat.products')],
             ['4', t('stat.surfaces')],
             ['5', t('stat.langs')],
-          ].map(([v, k]) => `<div><dt class="text-[34px] font-medium tracking-[-0.04em]">${v}</dt><dd class="mt-1 text-[12.5px] leading-snug text-fog-400">${k}</dd></div>`).join('')}
+          ]).map(([v, k]) => `<div><dt class="text-[34px] font-medium tracking-[-0.04em]">${v}</dt><dd class="mt-1 text-[12.5px] leading-snug text-fog-400">${k}</dd></div>`).join('')}
         </dl>
       </div>
 
@@ -1208,7 +1322,7 @@ function viewContactBlock() {
       </div>
       <div class="reveal mt-8 flex flex-wrap items-center gap-3">
         <a href="${ME.cv}" target="_blank" rel="noopener" class="btn btn-primary">${icons.doc}${t('cv.view')}</a>
-        <a href="${ME.cv}" download="Koby-Mashiach-CV.pdf" class="btn btn-ghost">${icons.download}${t('cv.download')}</a>
+        <a href="${ME.cv}" download="${ME.cv.split('/').pop()}" class="btn btn-ghost">${icons.download}${t('cv.download')}</a>
       </div>
     </div>
   </section>`;
@@ -1298,6 +1412,12 @@ function viewProject(raw) {
       ${p.contribution.map(x => `<span class="rounded-full border border-neon-cyan/20 bg-neon-cyan/[.04] px-3 py-1 text-[13px] text-fog-100">${esc(x)}</span>`).join('')}
     </div>` : '';
 
+  const angle = ROLE === 'fde' && FDE.angle[raw.slug] ? `
+    <div class="mt-8 max-w-[760px] rounded-2xl border border-neon-cyan/20 bg-neon-cyan/[.04] p-5">
+      <p class="label !text-neon-cyan/80">${t('p.angle')}</p>
+      <p class="mt-2 text-[15.5px] leading-relaxed text-fog-100">${esc(FDE.angle[raw.slug][LANG] || FDE.angle[raw.slug].en)}</p>
+    </div>` : '';
+
   const arch = p.architecture.map((l, k) => `
     <div class="layer reveal grid items-start gap-3 sm:grid-cols-12 ${k ? 'mt-4' : ''}">
       <div class="sm:col-span-3 flex items-center gap-3 pt-2">
@@ -1343,6 +1463,7 @@ function viewProject(raw) {
         <p class="mt-6 max-w-[760px] text-[19px] leading-relaxed text-fog-300 sm:text-[22px]">${esc(p.tagline)}</p>
         <div class="mt-10 flex flex-wrap gap-3">${linkButtons(p)}</div>
         ${part}
+        ${angle}
 
         <dl class="mt-14 grid gap-px overflow-hidden rounded-3xl border hairline bg-white/[.06] sm:grid-cols-2 lg:grid-cols-4">
           ${meta.map(([k, v]) => `<div class="bg-ink-950 p-6"><dt class="label">${k}</dt><dd class="mt-2 text-[14.5px] leading-snug">${esc(v)}</dd></div>`).join('')}
@@ -1455,6 +1576,7 @@ function applyLang() {
   root.dir = LANG === 'he' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   $('#navName').textContent = t('name');
+  document.querySelectorAll('a[data-t="cv.short"]').forEach(a => { a.href = ME.cv; });
   $('#skip').textContent = t('skip');
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
 }

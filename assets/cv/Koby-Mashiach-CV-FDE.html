@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Koby Mashiach — CV</title>
+<!-- Source of Koby-Mashiach-CV-FDE.pdf. Print to PDF from Chrome (A4, no headers/footers) after editing. -->
+<style>
+  @page { size: A4; margin: 8mm 13mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 8.8pt/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1b1e23; }
+  a { color: #0b57d0; text-decoration: none; }
+  h1 { margin: 0; font-size: 19pt; font-weight: 700; letter-spacing: -.01em; }
+  .title { margin: 1pt 0 0; font-size: 10.6pt; font-weight: 500; color: #3a4049; }
+  .contact { margin: 4pt 0 0; font-size: 8.8pt; color: #3a4049; }
+  .contact span + span::before { content: "·"; margin: 0 5pt; color: #9aa1ab; }
+  h2 { margin: 7pt 0 3.5pt; padding-bottom: 2pt; border-bottom: .8pt solid #c9ced6; font-size: 8.6pt; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #0b57d0; }
+  p { margin: 0; }
+  .item { margin-top: 4pt; break-inside: avoid; }
+  .item:first-of-type { margin-top: 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .head b { font-size: 9.8pt; }
+  .head .when { flex: none; font-size: 8.6pt; color: #5a616c; white-space: nowrap; }
+  .sub { color: #3a4049; }
+  ul { margin: 2pt 0 0; padding-left: 12pt; }
+  li { margin: .8pt 0; }
+  .skills { display: grid; grid-template-columns: 96pt 1fr; gap: 1.6pt 8pt; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; }
+  .row { display: flex; justify-content: space-between; gap: 10pt; }
+</style>
+</head>
+<body>
+
+<h1>Koby Mashiach</h1>
+<p class="title">Senior Software Engineer · forward-deployed work · AI, backend and mobile</p>
+<p class="contact">
+  <span><a href="mailto:koby9779@gmail.com">koby9779@gmail.com</a></span>
+  <span>050-824-7743</span>
+  <span>Jerusalem, Israel</span>
+  <span><a href="https://kobymashiach.github.io/fde/">kobymashiach.github.io/fde</a></span>
+  <span><a href="https://github.com/KobyMashiach">github.com/KobyMashiach</a></span>
+</p>
+
+<h2>Summary</h2>
+<p>Software engineer with 7 years of building products end to end across mobile, backend and AI. I build enterprise field apps for the Israel Electric Corporation and take part in the requirement sessions with the client. On my own I design, build and operate AI products in production. I also managed five photo stores for five years, so I am at ease with customers, staff and daily operations.</p>
+
+<h2>Selected work</h2>
+
+<div class="item">
+  <div class="head"><b>LeadWeaver AI — own B2B SaaS for digital agencies</b><span class="when">2026</span></div>
+  <ul>
+    <li>Built a pipeline of five agents that finds local businesses, audits their websites, writes a personalised message, builds a live before-and-after demo of the prospect's homepage and sends it through the WhatsApp Cloud API.</li>
+    <li>Stack: Python and FastAPI, Supabase Postgres, Gemini with a local-model fallback, Terraform on AWS ECS Fargate.</li>
+    <li>Cut the site audit from 2.8s to 0.5s. Integrated five billing providers through signed, idempotent webhooks. Wrote a threat model and contained SSRF for fetching arbitrary URLs.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="head"><b>Easy Plate AI — own consumer product, live on the App Store and Google Play</b><span class="when">2025 – present</span></div>
+  <ul>
+    <li>Designed, built and operate the whole product alone: a Flutter app, a React web app, an SEO site in five languages and about 30 Cloud Functions.</li>
+    <li>AI import of recipes from photos, PDFs, links and social video, and a tool-calling voice assistant.</li>
+    <li>Run it in production: an AI proxy with per-user quotas, subscriptions and billing webhooks, about 40 remote feature flags and an admin console with support chat.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="head"><b>Apartment Hunter — automation for one non-technical user</b><span class="when">2026</span></div>
+  <ul>
+    <li>Took requirements from the user, then built a tool she runs herself: it scrapes three sources every hour, checks listing photos with Gemini vision against her free-text rules and emails only the matches.</li>
+    <li>Hosted on a home machine with remote access, because the sources block cloud IP addresses.</li>
+  </ul>
+</div>
+
+<h2>Experience</h2>
+
+<div class="item">
+  <div class="head"><b>Flutter Developer, Headon</b><span class="when">2025 – present</span></div>
+  <p class="sub">Client: Israel Electric Corporation. Two field-operations apps in production, used by grid crews and technicians.</p>
+  <ul>
+    <li>Took part in requirement sessions with the client and wrote feature specifications and technical design documents.</li>
+    <li>Built one large app from scratch on my own and worked in a team on the second. Managed and mentored one developer.</li>
+    <li>Delivered inside the client's Azure, single sign-on and device-management environment, using native Kotlin and Swift.</li>
+    <li>Built for the field: an offline outbox queue with replay, offline vector maps, background location and logs a technician can send from the app.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="head"><b>Flutter Developer, Algoretail</b><span class="when">2023 – 2025</span></div>
+  <ul>
+    <li>Built Flutter applications for the retail industry on REST APIs and Firebase, working with cross-functional teams.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="head"><b>Freelance Developer, K&amp;H Easy Dev</b><span class="when">2019 – 2023</span></div>
+  <ul>
+    <li>Worked directly with small businesses, chain stores and startups, from requirements to the store release: new apps from scratch, fixes and performance work on existing ones.</li>
+    <li>Handled signing, certificates and publishing on Google Play and the App Store. Delivered one six-month native project in Java, Kotlin and Swift.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="head"><b>Manager of five photo stores</b><span class="when">2018 – 2023</span></div>
+  <ul>
+    <li>Managed five retail stores alongside my studies and freelance projects: staff, customer service and daily operations.</li>
+  </ul>
+</div>
+
+<h2>Skills</h2>
+<dl class="skills">
+  <dt>Languages</dt><dd>Python, TypeScript, JavaScript, Dart, Kotlin, Swift, SQL</dd>
+  <dt>AI</dt><dd>Gemini (multimodal, function calling, structured output), Claude, Ollama, tool-calling agents</dd>
+  <dt>Backend and cloud</dt><dd>FastAPI, Node.js, Firebase and Cloud Functions, Supabase and Postgres, AWS, Terraform, Docker, GitHub Actions</dd>
+  <dt>Integration</dt><dd>REST APIs, webhooks, Okta and Microsoft SSO, WhatsApp Cloud API, Stripe, RevenueCat, Playwright</dd>
+  <dt>Front end</dt><dd>Flutter, React, native Android and iOS</dd>
+</dl>
+
+<h2>Education, service and languages</h2>
+<div class="row"><p><b>Practical Software Engineer</b>, Afeka Tel Aviv Academic College of Engineering</p><span class="when" style="font-size:8.6pt;color:#5a616c">2018 – 2022</span></div>
+<div class="row"><p><b>ICT Sergeant</b>, Israel Defense Forces</p><span class="when" style="font-size:8.6pt;color:#5a616c">2015 – 2018</span></div>
+<p><b>Languages:</b> Hebrew (native), English (high level)</p>
+
+</body>
+</html>
