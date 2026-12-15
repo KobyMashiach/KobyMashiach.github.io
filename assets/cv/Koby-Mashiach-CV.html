@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Koby Mashiach — CV</title>
+<!-- Source of Koby-Mashiach-CV.pdf. Print to PDF from Chrome (A4, no headers/footers) after editing. -->
+<style>
+  @page { size: A4; margin: 7mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 8.35pt/1.22 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1b1e23; }
+  a { color: #0b57d0; text-decoration: none; }
+  h1 { margin: 0; font-size: 19pt; font-weight: 700; letter-spacing: -.01em; }
+  .title { margin: 1pt 0 0; font-size: 10.6pt; font-weight: 500; color: #3a4049; }
+  .contact { margin: 4pt 0 0; font-size: 7.6pt; color: #3a4049; }
+  .contact span + span::before { content: "·"; margin: 0 3.5pt; color: #9aa1ab; }
+  h2 { margin: 5.5pt 0 3pt; padding-bottom: 2pt; border-bottom: .8pt solid #c9ced6; font-size: 8.6pt; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #0b57d0; }
+  p { margin: 0; }
+  .item { margin-top: 4pt; break-inside: avoid; }
+  .item:first-of-type { margin-top: 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .head b { font-size: 9.8pt; }
+  .head .when { flex: none; font-size: 8.6pt; color: #5a616c; white-space: nowrap; }
+  .sub { color: #3a4049; }
+  ul { margin: 2pt 0 0; padding-left: 12pt; }
+  li { margin: .8pt 0; }
+  .skills { display: grid; grid-template-columns: 84pt 1fr; gap: 1.6pt 8pt; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; }
+  .row { display: flex; justify-content: space-between; gap: 10pt; }
+</style>
+</head>
+<body>
+
+<h1>Koby Mashiach</h1>
+<p class="title">Senior Mobile Developer · Flutter &amp; Android (Kotlin / Java)</p>
+<p class="contact">
+  <span><a href="mailto:koby9779@gmail.com">koby9779@gmail.com</a></span>
+  <span>050-824-7743</span>
+  <span>Jerusalem</span>
+  <span><a href="https://kobymashiach.github.io/">kobymashiach.github.io</a></span>
+  <span><a href="https://github.com/KobyMashiach">github.com/KobyMashiach</a></span>
+  <span><a href="https://www.linkedin.com/in/koby-mashiach/">linkedin.com/in/koby-mashiach</a></span>
+</p>
+
+<h2>Summary</h2>
+<p>Senior mobile developer with 7 years of experience in mobile development: Flutter and Dart first, with native Android in Kotlin and Java. I build offline-first enterprise field apps for the Israel Electric Corporation, have migrated a native app to Flutter, and work in a modular clean architecture with unit tests, performance profiling and GitFlow. Gen-AI coding agents and MCP tools are part of my daily development workflow.</p>
+
+<h2>Skills</h2>
+<dl class="skills">
+  <dt>Languages</dt><dd>Dart, Kotlin, Java, Swift</dd>
+  <dt>Flutter</dt><dd>BLoC, Riverpod, freezed, go_router, auto_route, Dio, Hive, sqflite, Firebase, REST APIs</dd>
+  <dt>Native Android</dt><dd>Kotlin and Java, platform channels (MethodChannel), Jetpack Glance widgets, foreground services, WorkManager, Wear OS, native SDK bridges</dd>
+  <dt>Architecture</dt><dd>Mobile architecture, Clean Architecture, modular feature-first applications, dependency injection, offline-first design</dd>
+  <dt>Multithreading</dt><dd>Dart isolates and async streams, Kotlin coroutines, background services and queues</dd>
+  <dt>Performance</dt><dd>Optimisation of CPU, memory and rendering with Flutter DevTools and Android Studio Profiler</dd>
+  <dt>Testing &amp; delivery</dt><dd>Unit tests, bloc and widget tests (bloc_test, mocktail), GitFlow, code review, CI/CD with GitHub Actions, build flavors, Google Play and App Store release</dd>
+  <dt>Gen-AI</dt><dd>AI-assisted development with coding agents (Claude Code) and MCP tools; Gemini multimodal and function calling, tool-calling agents</dd>
+  <dt>Enterprise</dt><dd>Okta and Microsoft SSO, MFA, mobile device management (Company Portal), Azure</dd>
+</dl>
+
+<h2>Experience</h2>
+
+<div class="item">
+  <div class="head"><b>Flutter Developer, Headon</b><span class="when">2025 – present</span></div>
+  <p class="sub">Flutter with native Android (Kotlin, Java) and iOS (Swift). Client: Israel Electric Corporation — two field-operations apps in production, used by about 850 technicians, with about 400 more joining soon.</p>
+  <ul>
+    <li>Built one large-scale app from scratch on my own and worked in a team on the second; managed and mentored one developer.</li>
+    <li>Native Android development in Kotlin and Java alongside Flutter: Microsoft SSO and device-management SDK bridges, a cell-tower location channel, home-screen widgets, quick actions and background tasks with WorkManager.</li>
+    <li>Migrated a native app to Flutter, including fixes and a new UI design.</li>
+    <li>Modular, feature-first clean architecture with BLoC and Riverpod, use cases and dependency injection, across four build flavors (dev to prod).</li>
+    <li>Offline-first: an outbox queue with replay, offline vector maps served by an in-app tile worker, and a background location service with retries and stream recovery.</li>
+    <li>Multithreading and performance: heavy work kept off the UI thread with isolates and background workers; CPU, memory and rendering profiled.</li>
+    <li>Covered business rules with unit and bloc tests (bloc_test, mocktail); worked in GitFlow with code review.</li>
+    <li>Led requirement sessions with the client, presented demos to its managers, served as its technical point of contact, and wrote feature specifications and technical design documents.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="head"><b>Flutter Developer, Algoretail</b><span class="when">2023 – 2025</span></div>
+  <ul>
+    <li>Developed the <a href="https://play.google.com/store/apps/details?id=il.co.algoretail.stocker">Algoretail retail-management app</a> for Android and iOS in Flutter (BLoC, REST APIs, Firebase): new screens, UI design and performance improvements.</li>
+    <li>Built barcode label printing straight from the app to Zebra printers over Bluetooth and Wi-Fi: labels defined and drawn in Flutter for exact output, in-app Bluetooth setup with device connection and control, and a barcode scanner.</li>
+    <li>Led requirement sessions with customers, served as their technical point of contact, took part in deployments and trained users on site; more than 1,000 users when I left.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="head"><b>Freelance Mobile Developer, K&amp;H Easy Dev</b><span class="when">2019 – 2023</span></div>
+  <ul>
+    <li>Built mobile apps from scratch for small businesses, chain stores and startups, fixed and performance-tuned existing apps, and handled signing and publishing on Google Play and the App Store.</li>
+    <li>Delivered a six-month native project in Java and Kotlin for Android and Swift for iOS.</li>
+  </ul>
+</div>
+
+<h2>Personal projects · built in my own time, with AI-assisted workflows</h2>
+
+<div class="item">
+  <div class="head"><b>easyRemote — open-source smart-home remote</b><span class="when">2026</span></div>
+  <p>Flutter app with native home-screen widgets in Kotlin (Jetpack Glance) and Swift (WidgetKit) that work without starting the Flutter engine. Clean architecture, tested with bloc_test and mocktail.</p>
+</div>
+<div class="item">
+  <div class="head"><b>Easy Birthday — phone and Wear OS</b><span class="when">2024 – present</span></div>
+  <p>Flutter app with a Wear OS companion over the Wearable message API, a sequential media compression queue that keeps memory flat, and CI with GitHub Actions to the Play internal track.</p>
+</div>
+
+<h2>Education, service and languages</h2>
+<div class="row"><span><b>Practical Software Engineer (Handasai)</b>, Afeka Tel Aviv Academic College of Engineering</span><span class="when">2018 – 2022</span></div>
+<div class="row"><span><b>ICT Sergeant</b>, Israel Defense Forces</span><span class="when">2015 – 2018</span></div>
+<p>Languages: Hebrew (native), English (high level)</p>
+
+</body>
+</html>
