@@ -85,7 +85,7 @@
 /* ---------- JOBS: add an object per job.
    `type` puts the job in its group: 'flutter' or 'fde' (see TYPES below; a new key there makes a new group).
    If `type` is missing, the group is guessed from the title, and anything unrecognised lands in "other".
-   `posting` is the ad exactly as published on LinkedIn (no edits); `postingHe` is the same text in Hebrew;
+   `posting` is the ad exactly as published (no edits); `postingHe` is the same text in Hebrew, left empty when the ad itself is in Hebrew;
    `url` is the LinkedIn link (it is also the key the "I applied" mark is saved under, so keep it stable).
    `fit` is my fit score for the job, 0-100, and `fitWhy` one or two sentences on what is strong and what is missing:
    every job gets both when it is added. A job without `fit` shows as not rated yet. Jobs are listed best fit first.
@@ -119,6 +119,19 @@ const JOBS = [
     url: "https://www.linkedin.com/jobs/view/4501944829/",
     posting: "We're Hiring | Senior Android & Flutter Developer 🚀\nJoin a leading organization and play a key role in the transition from Native Android to a Flutter First approach, developing innovative digital products.\n\nWhat you'll do:\n▪️ Develop and maintain Android & Flutter applications.\n▪️ Drive mobile architecture and build scalable technological infrastructures.\n▪️ Take part in the migration from Native Android to Flutter.\n▪️ Lead code reviews, promote high-quality code standards, and mentor developers.\n▪️ Collaborate with Product, UX/UI, and Information Security teams.\n\nWhat we're looking for:\n▪️ B.Sc. in Computer Science or Software Engineering.\n▪️ 5+ years of professional mobile development experience, with at least 3 years in Android (Kotlin & Java) and 2 years in Flutter.\n▪️ Hands-on experience with GenAI development tools, AI Agents and/or MCP.\n▪️ Strong understanding of mobile architecture and modular applications.\n▪️ Experience with Unit Testing, Multithreading, performance optimization, and Git.\n\nIf you're passionate about mobile development, technological innovation, and technical ownership I'd love to hear from you!\n📩 Interested? Send me your CV or reach out via DM.",
     postingHe: "אנחנו מגייסים | Senior Android & Flutter Developer 🚀\nהצטרפו לארגון מוביל וקחו חלק מרכזי במעבר מ-Native Android לגישת Flutter First, בפיתוח מוצרים דיגיטליים חדשניים.\n\nמה תעשו:\n▪️ פיתוח ותחזוקה של אפליקציות Android ו-Flutter.\n▪️ הובלת ארכיטקטורת המובייל ובניית תשתיות טכנולוגיות סקיילביליות.\n▪️ השתתפות במעבר מ-Native Android ל-Flutter.\n▪️ הובלת code reviews, קידום סטנדרטים של קוד איכותי וחניכת מפתחים.\n▪️ שיתוף פעולה עם צוותי מוצר, UX/UI ואבטחת מידע.\n\nמה אנחנו מחפשים:\n▪️ תואר ראשון (B.Sc.) במדעי המחשב או בהנדסת תוכנה.\n▪️ 5+ שנות ניסיון מקצועי בפיתוח מובייל, מתוכן לפחות 3 שנים ב-Android (Kotlin ו-Java) ושנתיים ב-Flutter.\n▪️ ניסיון מעשי עם כלי פיתוח GenAI, AI Agents ו/או MCP.\n▪️ הבנה טובה של ארכיטקטורת מובייל ושל אפליקציות מודולריות.\n▪️ ניסיון ב-Unit Testing, ב-Multithreading, באופטימיזציית ביצועים וב-Git.\n\nאם מובייל, חדשנות טכנולוגית ואחריות טכנית מלהיבים אתכם, אשמח לשמוע מכם!\n📩 מעוניינים? שלחו לי קורות חיים או פנו אליי בהודעה פרטית.",
+    cv: "https://kobymashiach.github.io/assets/cv/Koby-Mashiach-CV.pdf",
+    site: "https://kobymashiach.github.io/",
+  },
+  {
+    type: "flutter",
+    title: "מפתח/ת Android & Flutter בצוות פיתוח Mobile",
+    company: "מכבי שירותי בריאות",
+    note: "המודעה של המעסיק עצמו · חטיבת הטכנולוגיות · דורשת תואר ראשון · עדיפות לניסיון בכלי AI",
+    fit: 68,
+    fitWhy: "חזק: Flutter, מעבר מ-Native ל-Flutter שכבר עשיתי, עבודה יומיומית עם כלי AI (שמקבלת כאן עדיפות), GitFlow ועבודה מול גורמים לא טכניים. פער: תואר ראשון מוגדר כדרישה, ו-3 שנות Native Android ב-Kotlin וב-Java.",
+    url: "",
+    posting: "מפתח/ת Android & Flutter בצוות פיתוח Mobile\n\nתיאור משרה\nבחטיבת טכנולוגיות של מכבי שירותי בריאות אנחנו משלבים בין חדשנות טכנולוגית לשליחות אמיתית, כדי להמשיך ולפתח מערכת בריאות טובה ומתקדמת יותר עבור מיליוני חברי מכבי.\nאנחנו מאמינים בשותפות ובפיתוח אישי ומקצועי, בסביבת עבודה נעימה שמורכבת מעובדים שמגיעים כל בוקר מתוך רצון להשפיע ולעשות טוב.\nהחטיבה מעודדת שימוש נרחב בכלים מעולמות הבינה המלאכותית להגברת הפרודוקטיביות וייעול תהליכים, לפיכך יינתן תיעדוף למועמדים עם ניסיון בשימוש בכלי AI.\n\nעל התפקיד:\n\nכמפתח/ת Senior Android & Flutter אצלנו, תוביל/י את הפיתוח של מוצרים דיגיטליים המשפיעים ישירות על איכות החיים של המטופלים והצוותים הרפואיים במכבי. התפקיד כולל לקיחת חלק מרכזי בטרנספורמציה הטכנולוגית שכבר התחלנו בה המעבר מפיתוח ב- Native Android לגישת Flutter First תוך הובלת הארכיטקטורה ואיכות הקוד שילוו את המוצרים החדשים והקיימים שלנו.\nזהו תפקיד Hands-on המצריך עבודה צמודה עם ממשקים רבים (מוצר, עיצוב, אבטחת מידע ועוד) ואחריות מקצה לקצה על פיצ'רים מורכבים. כסמכות מקצועית בצוות, תהיה לך היכולת לעצב תהליכי עבודה, לזהות סיכונים טכנולוגיים מראש ולהפוך דרישות מורכבות לחוויות מובייל פשוטות וזורמות.\n\nתחומי אחריות:\n\nפיתוח ותחזוקה של אפליקציות מובייל ב- Android & Flutter תוך שמירה על איזון בין פיתוח פיצרים מוצריים לבין בניית תשתיות טכנולוגיות.\nלקיחת חלק מרכזי במעבר ל- Flutter First על ידי התאמת תשתיות קיימות ובניית פתרונות טכנולוגיים המאפשרים תפקוד חלק של אפליקציה גדולה בסביבה היברידית.\nהובלת תהליכי Code Review, כתיבת Unit Tests, והגדרת סטנדרטים של קוד נקי ואיכותי.\nליווי ופיתוח מפתחים צעירים בצוות, ושיתוף פעולה עם מפתחים בכירים נוספים כדי להתוות את הדרך הטכנולוגית של פלטפורמת המובייל בחברה.\nזיהוי סיכונים טכנולוגיים והצעת שיפורים כדי להבטיח שהמערכות שלנו ידעו לגדול ולשרת את צרכי החברה.\nתחקור והבנה של תהליכים לצורך טיפול בתקלות ומניעתן.\nעבודה בצמוד לצוותי המוצר והעיצוב כבר מהשלבים המוקדמים, כדי להמיר דרישות עסקיות לפתרונות טכניים ברי-ביצוע.\n\nדרישות התפקיד:\n\nתואר ראשון במדעי המחשב או הנדסת תוכנה.\nלפחות 5 שנות ניסיון תעסוקתי כמפורט:\n\nלפחות 3 שנות ניסיון בפיתוח אפליקציות Android ב- Kotlin & Java.\nולפחות 2 שנות ניסיון בפיתוח אפליקציות Flutter.\n\nיכולת פיתוח בעזרת כלי Gen-AI / Agents / MCP חובה.\nהבנה מעמיקה של ארכיטקטורות מובייל וניהול Trade-Offs.\nניסיון בעבודה עם אפליקציות מודולריות.\nניסיון מעשי בכתיבת קוד טסטבילי ו- Unit Tests.\nהבנה מעמיקה וניסיון ב- Multi-Threaded Programming.\nניסיון בזיהוי וטיפול בבעיות ביצועים (CPU, Memory, Rending).\nניסיון מוכח בעבודה עם Git בצוותים גדולים ומרובי משימות, כולל ניהול תהליכי Branching מתקדמים (כגון GitFlow).\nאחריות אישית, מוטיבציה, ואהבה למקצוע.\nתקשורת בינאישית גבוהה ויכולת להתבטא בפני גורמים שאינם טכנים.\nגישה פרואקטיבית חיובית.\n\nיתרון:\n\nניסיון עבודה בצוותי Agile והבנה של התהליכים.\nידע וניסיון בעבודה על CI/CD Pipelines.\nעבודה עם Figma & Design System.",
+    postingHe: "",
     cv: "https://kobymashiach.github.io/assets/cv/Koby-Mashiach-CV.pdf",
     site: "https://kobymashiach.github.io/",
   },
@@ -734,6 +747,7 @@ const jobKey = j => j.url || `${j.company}|${j.title}`;
 const appliedOn = j => j.applied || applied[jobKey(j)] || '';
 const heDate = iso => iso.split('-').reverse().join('.');
 const openJobs = new Set();
+const isHe = t => (t.match(/[\u0590-\u05FF]/g) || []).length > t.length / 4; // a posting published in Hebrew is shown once, right-to-left
 const fitTag = j => j.fit == null ? '<span class="tag">התאמה: טרם דורג</span>' : `<span class="tag fit ${j.fit >= 70 ? 'hi' : j.fit >= 55 ? 'mid' : 'lo'}">התאמה ${j.fit}</span>`;
 
 function renderJobs() {
@@ -752,10 +766,10 @@ function renderJobs() {
     <div class="body">
       <p><button type="button" class="apply${on ? ' on' : ''}" data-apply="${i}" aria-pressed="${on ? 'true' : 'false'}"${j.applied ? ' disabled' : ''}>${on ? `הגשתי קו״ח ב-${esc(heDate(on))} · ביטול הסימון` : 'הגשתי קו״ח'}</button></p>
       <p class="fitline">${j.fit == null ? 'ציון התאמה: טרם דורג.' : `<b>ציון התאמה: ${j.fit} מתוך 100.</b> ${esc(j.fitWhy || '')}`}</p>
-      <p class="plabel">המודעה כפי שפורסמה ב-LinkedIn</p>
-      ${j.posting ? `<div class="posting orig">${esc(j.posting)}</div>` : `<div class="posting wait">הנוסח המקורי עדיין לא הוזן. צריך להדביק כאן את טקסט המודעה מ-LinkedIn, אחד לאחד.</div>`}
-      <p class="plabel">אותה מודעה בעברית</p>
-      <div class="posting">${esc(j.postingHe)}</div>
+      <p class="plabel">המודעה כפי שפורסמה${/linkedin\.com/.test(j.url || '') ? ' ב-LinkedIn' : ''}</p>
+      ${j.posting ? `<div class="posting${isHe(j.posting) ? '' : ' orig'}">${esc(j.posting)}</div>` : `<div class="posting wait">הנוסח המקורי עדיין לא הוזן. צריך להדביק כאן את טקסט המודעה מ-LinkedIn, אחד לאחד.</div>`}
+      ${j.postingHe ? `<p class="plabel">אותה מודעה בעברית</p>
+      <div class="posting">${esc(j.postingHe)}</div>` : ''}
       <p class="meta">${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener">המודעה ב-LinkedIn</a> · ` : ''}<a href="${esc(j.cv)}" target="_blank" rel="noopener">הקו"ח למשרה</a> · <a href="${esc(j.site)}" target="_blank" rel="noopener">גרסת האתר למשרה</a></p>
     </div>
   </details>`;
